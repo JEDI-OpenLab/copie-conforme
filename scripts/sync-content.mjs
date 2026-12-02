@@ -18,6 +18,7 @@ const REPO = 'https://github.com/JEDI-OpenLab/copie-conforme';
 const pages = {
 	'README.md': { route: 'presentation', title: 'Le projet' },
 	'conception/fiche-de-conception.md': { route: 'conception/fiche-de-conception' },
+	'conception/referentiel-ia.md': { route: 'conception/referentiel-ia' },
 	'conception/macro-scenario.md': { route: 'conception/macro-scenario' },
 	'conception/scenario-detaille.md': { route: 'conception/scenario-detaille' },
 	'journal/journal-de-conception.md': { route: 'journal' },

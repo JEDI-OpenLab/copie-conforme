@@ -37,6 +37,7 @@ export default defineConfig({
 					label: 'Ingénierie pédagogique',
 					items: [
 						{ label: 'Analyse · Fiche de conception', link: '/conception/fiche-de-conception/' },
+							{ label: 'Analyse · Objectifs et compétences en IA', link: '/conception/referentiel-ia/' },
 						{ label: 'Design · Macro-scénario', link: '/conception/macro-scenario/' },
 						{ label: 'Design · Scénario détaillé', link: '/conception/scenario-detaille/' },
 						{ label: 'Journal de conception', link: '/journal/' },

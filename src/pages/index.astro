@@ -3,6 +3,7 @@ import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import CopieSheet from '../components/home/CopieSheet.astro';
 import Cartes from '../components/home/Cartes.astro';
 import { avancement, journal } from '../data/projet';
+import { objectifs, referentielIA, NIVEAUX } from '../data/objectifs';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const u = (p: string) => `${base}/${p}`;
@@ -10,6 +11,21 @@ const u = (p: string) => `${base}/${p}`;
 const etapes = avancement();
 const enCours = etapes.findIndex((e) => !e.fait);
 const dernieres = journal().slice(0, 3);
+
+// Objectifs (fiche de conception, § 3) et référentiel UNESCO (conception/referentiel-ia.md)
+const obj = objectifs();
+const aspects = referentielIA();
+const toutes = aspects.flatMap((a) => a.competences);
+const compte = (c: string) => toutes.filter((x) => x.couverture === c).length;
+const nombres = ['zéro', 'une', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix'];
+const enLettres = (n: number) => nombres[n] ?? String(n);
+const etat: Record<string, { cls: string; signe: string }> = {
+	Travaillée: { cls: 'ok', signe: '●' },
+	'En partie': { cls: 'part', signe: '◐' },
+	'Hors du jeu': { cls: 'hors', signe: '○' },
+};
+const opId = (n: string) => `objectif-${n.toLowerCase()}`;
+const UNESCO_URL = 'https://unesdoc.unesco.org/ark:/48223/pf0000392681_fre';
 
 const stats = [
 	{ n: '6', l: 'séquences d’enquête, un prologue, un épilogue' },
@@ -148,6 +164,86 @@ const publics = [
 				}
 			</ol>
 			<a class="more" href={u('conception/macro-scenario/')}>Lire le macro-scénario →</a>
+		</section>
+
+		<section id="objectifs">
+			<p class="kicker">Les objectifs</p>
+			<h2>Ce que le jeu fait apprendre</h2>
+			<p class="general" set:html={obj.general} />
+			<p class="bloom" set:html={obj.bloom} />
+			<ol class="objectifs">
+				{
+					obj.specifiques.map((o) => (
+						<li id={opId(o.n)} class={o.facultatif ? 'fac' : ''}>
+							<p class="meta">
+								<strong class="n">{o.n}</strong>
+								<span>{o.bloom}</span>
+								<span>{o.facultatif ? `${o.sequence}, facultatif` : o.sequence}</span>
+							</p>
+							<p set:html={o.texte} />
+						</li>
+					))
+				}
+			</ol>
+			<p class="transversal" set:html={obj.transversal} />
+
+			<h3 id="referentiel-ia">Le référentiel de compétences en IA pour les enseignants</h3>
+			<p class="intro">
+				Le référentiel de l’UNESCO croise cinq aspects de la compétence en IA et trois niveaux de progression : quinze compétences en tout. Le jeu
+				en travaille {enLettres(compte('Travaillée'))}, en aborde {enLettres(compte('En partie'))} autres en partie et en laisse
+				{enLettres(compte('Hors du jeu'))} à d’autres formations : il forme à l’IA, pas par l’IA.
+			</p>
+			<ul class="legende" aria-label="Légende de la grille">
+				<li class="ok"><span aria-hidden="true">●</span> Travaillée : un objectif du jeu la vise</li>
+				<li class="part"><span aria-hidden="true">◐</span> En partie : le jeu en travaille un aspect</li>
+				<li class="hors"><span aria-hidden="true">○</span> Hors du jeu</li>
+			</ul>
+			<div class="grille-wrap">
+				<table class="grille">
+					<caption class="sr-only">Les quinze compétences du référentiel de l’UNESCO, par aspect et par niveau, et leur couverture par le jeu</caption>
+					<thead>
+						<tr>
+							<th scope="col">Aspect</th>
+							{NIVEAUX.map((n) => <th scope="col">{n}</th>)}
+						</tr>
+					</thead>
+					<tbody>
+						{
+							aspects.map((a) => (
+								<tr>
+									<th scope="row">{a.titre}</th>
+									{NIVEAUX.map((n) => {
+										const c = a.competences.find((x) => x.niveau === n)!;
+										const e = etat[c.couverture];
+										return (
+											<td class={e.cls} data-niveau={n}>
+												<span class="titre">
+													<span class="code">{c.code}</span> {c.titre}
+												</span>
+												<span class="cov">
+													<span aria-hidden="true">{e.signe}</span> {c.couverture}
+												</span>
+												{c.objectifs.length > 0 && (
+													<span class="ops">
+														{c.objectifs.map((o) =>
+															/^OP/.test(o) ? <a href={`#${opId(o)}`}>{o}</a> : <span>{o}</span>,
+														)}
+													</span>
+												)}
+											</td>
+										);
+									})}
+								</tr>
+							))
+						}
+					</tbody>
+				</table>
+			</div>
+			<p class="liens">
+				<a class="more" href={u('conception/referentiel-ia/')}>Le détail de la correspondance →</a>
+				<a class="more" href={UNESCO_URL}>Le référentiel sur le site de l’UNESCO ↗</a>
+				<a class="more" href={u('conception/fiche-de-conception/#2-les-compétences-travaillées')}>L’autre référentiel : les Repères du métier d’enseignant-chercheur →</a>
+			</p>
 		</section>
 
 		<section id="avancement">
@@ -449,6 +545,229 @@ const publics = [
 		display: inline-block;
 		margin-top: 1rem;
 		font-weight: 700;
+	}
+	.general {
+		max-width: 50rem;
+		margin: 0.5rem 0 0.5rem;
+		padding-left: 1rem;
+		border-left: 4px solid var(--sl-color-accent);
+		font-size: var(--sl-text-xl);
+		line-height: 1.5;
+		color: var(--sl-color-white);
+	}
+	.general :global(strong) {
+		color: var(--sl-color-accent-high);
+	}
+	.bloom,
+	.transversal {
+		max-width: 50rem;
+		color: var(--sl-color-gray-3);
+		font-size: var(--sl-text-sm);
+	}
+	.transversal :global(strong) {
+		color: var(--sl-color-white);
+	}
+	.objectifs {
+		list-style: none;
+		padding: 0;
+		margin: 1.5rem 0 1rem;
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+		gap: 0.75rem;
+	}
+	.objectifs li {
+		margin: 0;
+		padding: 1rem 1.2rem;
+		border-radius: 0.75rem;
+		background: var(--sl-color-bg-nav);
+		border: 1px solid var(--sl-color-gray-5);
+		color: var(--sl-color-gray-2);
+		font-size: var(--sl-text-sm);
+		line-height: 1.5;
+		scroll-margin-top: 5rem;
+	}
+	.objectifs li:target {
+		border-color: var(--sl-color-accent);
+		box-shadow: 0 0 0 3px var(--sl-color-accent-low);
+	}
+	.objectifs li.fac {
+		border-style: dashed;
+	}
+	.objectifs p {
+		margin: 0;
+	}
+	.objectifs .meta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.25rem 0.75rem;
+		margin-bottom: 0.4rem;
+		font-size: var(--sl-text-xs);
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+		color: var(--sl-color-gray-3);
+	}
+	.objectifs .n {
+		font-size: var(--sl-text-base);
+		color: var(--sl-color-accent);
+		letter-spacing: 0;
+	}
+	#referentiel-ia {
+		margin-top: 3rem;
+	}
+	.legende {
+		list-style: none;
+		padding: 0;
+		margin: 1rem 0;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem 1.5rem;
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-2);
+	}
+	.legende li {
+		margin: 0;
+	}
+	.legende .ok span,
+	.grille .ok .cov span {
+		color: var(--done);
+	}
+	.legende .part span,
+	.grille .part .cov span {
+		color: var(--sl-color-gray-2);
+	}
+	.legende .hors span,
+	.grille .hors .cov span {
+		color: var(--sl-color-gray-4);
+	}
+	.grille-wrap {
+		overflow-x: auto;
+	}
+	.grille {
+		width: 100%;
+		border-collapse: separate;
+		border-spacing: 0.4rem;
+		margin: 0 -0.4rem;
+		font-size: var(--sl-text-sm);
+		table-layout: fixed;
+	}
+	.grille th {
+		text-align: left;
+		vertical-align: middle;
+		color: var(--sl-color-white);
+		font-weight: 700;
+		padding: 0.25rem 0.5rem;
+	}
+	.grille thead th {
+		font-size: var(--sl-text-xs);
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		color: var(--sl-color-gray-3);
+	}
+	.grille thead th:first-child {
+		width: 22%;
+	}
+	.grille td {
+		vertical-align: top;
+		padding: 0.75rem 0.85rem;
+		border-radius: 0.6rem;
+		border: 1px solid var(--sl-color-gray-5);
+		background: var(--sl-color-bg-nav);
+		color: var(--sl-color-gray-2);
+	}
+	.grille td.ok {
+		border-color: var(--done);
+		border-left-width: 4px;
+	}
+	.grille td.part {
+		border-color: var(--sl-color-gray-4);
+		border-left-width: 4px;
+	}
+	.grille td.hors {
+		border-style: dashed;
+		background: transparent;
+		color: var(--sl-color-gray-3);
+	}
+	.grille td > span {
+		display: block;
+	}
+	.grille .titre {
+		color: var(--sl-color-white);
+		font-weight: 600;
+		line-height: 1.3;
+	}
+	.grille .hors .titre {
+		color: var(--sl-color-gray-3);
+	}
+	.grille .code {
+		color: var(--sl-color-gray-3);
+		font-weight: 700;
+		margin-right: 0.15rem;
+	}
+	.grille .cov {
+		margin-top: 0.4rem;
+		font-weight: 700;
+	}
+	.grille .ops {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.3rem;
+		margin-top: 0.4rem;
+	}
+	.grille .ops > * {
+		padding: 0.05rem 0.45rem;
+		border-radius: 999px;
+		border: 1px solid var(--sl-color-gray-5);
+		font-size: var(--sl-text-xs);
+		font-weight: 700;
+		text-decoration: none;
+		color: var(--sl-color-gray-2);
+	}
+	.grille .ops a:hover,
+	.grille .ops a:focus-visible {
+		border-color: var(--sl-color-accent);
+		color: var(--sl-color-white);
+	}
+	@media (max-width: 50rem) {
+		.grille,
+		.grille tbody,
+		.grille tr,
+		.grille th,
+		.grille td {
+			display: block;
+			width: auto;
+		}
+		.grille {
+			margin: 0;
+		}
+		.grille thead {
+			display: none;
+		}
+		.grille tr {
+			margin-bottom: 1.25rem;
+		}
+		.grille tbody th {
+			padding: 0 0 0.4rem;
+		}
+		.grille td {
+			margin-bottom: 0.4rem;
+		}
+		.grille td::before {
+			content: attr(data-niveau);
+			display: block;
+			font-size: var(--sl-text-xs);
+			font-weight: 700;
+			text-transform: uppercase;
+			letter-spacing: 0.06em;
+			color: var(--sl-color-gray-3);
+			margin-bottom: 0.2rem;
+		}
+	}
+	.liens {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 1.75rem;
 	}
 	.addie {
 		list-style: none;

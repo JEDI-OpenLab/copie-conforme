@@ -56,7 +56,7 @@ copie-conforme/
   README.md          présentation, synopsis, état d'avancement
   LICENSE.md         licence
   journal/           journal de conception daté
-  conception/        fiche de conception, macro-scénario, scénario détaillé
+  conception/        fiche de conception, objectifs et compétences en IA, macro-scénario, scénario détaillé
   sequences/         textes du jeu, un fichier par séquence (format décrit dans sequences/README.md)
   moodle/            paquet SCORM pour Moodle 4.5 (à venir)
   src/game/          jeu web : moteur, épreuves, sauvegarde, couche de suivi SCORM

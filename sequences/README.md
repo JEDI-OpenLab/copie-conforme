@@ -61,4 +61,9 @@ Le scénario détaillé ne donne pas encore ces textes ; le jeu fonctionne sans
 - **Hors-piste A** : les options du sondage « Deux futurs » et la carte du polder (option locale) ; non intégrés.
 - **Hors-piste B** : le passage de Doceria au test de souveraineté ; l'appel à l'action, à trancher.
 - **Prologue, mode d'emploi** : les deux puces adaptées à la version web (carnet et données), à valider.
+- **Hors-piste A, l'épreuve** : une phrase qui présente les deux profils du billet (étudiant A, étudiant B). Sans elle, la répartition des ressources se fait par déduction plutôt qu'à partir du billet.
+- **Hors-piste B, la consigne** : elle annonce deux décisions (répondre ou expliquer son silence), l'épreuve en propose trois (avec « Refuser »).
+- **Séquence 3, L'essentiel** : définir « sidération » et « anesthésie », sur lesquelles porte la deuxième épreuve.
+- **Séquence 4, les cartes de la provenance** : elles se retournent sans que le joueur réponde d'abord. Pour l'objectif OP4 (Appliquer), une consigne pourrait demander de répondre à chaque question avant de retourner la carte.
+- **Séquence 5, les consignes** : celles de « Exploité ou approprié ? » et de « Quelle chose bon marché ? » répètent le titre de l'épreuve (le jeu ne les affiche donc pas) ; un retour pour l'accroche, qui n'affiche aucun texte dans la version web.
 - **Les audios** (5 minutes par séquence) et les visuels (la copie, les six cartes).

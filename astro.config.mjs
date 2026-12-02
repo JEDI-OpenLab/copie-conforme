@@ -22,20 +22,44 @@ export default defineConfig({
 				SocialIcons: './src/components/SocialIcons.astro',
 			},
 			lastUpdated: false,
+			// Le site en parties : jouer, la conception (ingénierie pédagogique),
+			// le développement, le projet.
 			sidebar: [
 				{ label: 'Accueil', link: '/' },
-				{ label: 'Jouer', link: '/jouer/' },
-				{ label: 'Le projet', link: '/presentation/' },
 				{
-					label: 'La conception',
+					label: 'Jouer',
 					items: [
-						{ label: 'Fiche de conception', link: '/conception/fiche-de-conception/' },
-						{ label: 'Macro-scénario', link: '/conception/macro-scenario/' },
-						{ label: 'Scénario détaillé', link: '/conception/scenario-detaille/' },
+						{ label: 'Le jeu et son mode d’emploi', link: '/jouer/' },
+						{ label: 'Lancer le jeu', link: '/jeu/' },
 					],
 				},
-				{ label: 'Journal de conception', link: '/journal/' },
-				{ label: 'Licence', link: '/licence/' },
+				{
+					label: 'Ingénierie pédagogique',
+					items: [
+						{ label: 'Analyse · Fiche de conception', link: '/conception/fiche-de-conception/' },
+						{ label: 'Design · Macro-scénario', link: '/conception/macro-scenario/' },
+						{ label: 'Design · Scénario détaillé', link: '/conception/scenario-detaille/' },
+						{ label: 'Journal de conception', link: '/journal/' },
+					],
+				},
+				{
+					label: 'Développement',
+					items: [
+						{ label: 'Les textes du jeu', link: '/developpement/textes-du-jeu/' },
+						{
+							label: 'Le code du jeu',
+							link: 'https://github.com/JEDI-OpenLab/copie-conforme/tree/main/src/game',
+							attrs: { target: '_blank', rel: 'noopener' },
+						},
+					],
+				},
+				{
+					label: 'Le projet',
+					items: [
+						{ label: 'Présentation', link: '/presentation/' },
+						{ label: 'Licence', link: '/licence/' },
+					],
+				},
 			],
 		}),
 	],

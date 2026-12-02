@@ -11,12 +11,16 @@ export type Ctx = {
 	answer: any;
 	/** Enregistre la réponse ; « done » marque l'étape comme terminée. */
 	save(answer: any, done: boolean): void;
+	/** Rappel affiché avec la correction (par exemple la date de vérification). */
+	rappel?: string;
 };
 
+const NB = '\u00a0';
 const OK = '✓';
 const KO = '✗';
 
-const consigne = (e: Epreuve) => (e.consigne ? h('div', { class: 'consigne', html: e.consigne }) : null);
+/** La consigne, sauf quand elle ne fait que répéter le nom de l'épreuve. */
+const consigne = (e: Epreuve) => (e.consigne && plain(e.consigne) !== plain(e.nom) ? h('div', { class: 'consigne', html: e.consigne }) : null);
 
 function feedbackBlock(parts: (Node | null | false)[], e: Epreuve) {
 	return h(
@@ -185,13 +189,17 @@ function choix(e: Extract<Epreuve, { type: 'choix-unique' | 'choix-multiple' }>,
 
 function classement(e: Extract<Epreuve, { type: 'appariement' | 'categories' }>, ctx: Ctx) {
 	const order = e.type === 'appariement' ? shuffle(e.options, ctx.key) : e.options.map((_, i) => i);
+	// Les tableaux de catégories sont rangés par catégorie : on présente les
+	// éléments dans un ordre mélangé, toujours le même, pour ne pas souffler la réponse.
+	const rowOrder = e.type === 'categories' ? shuffle(e.items, `${ctx.key}:items`) : e.items.map((_, i) => i);
 	const inline = e.options.length <= 3;
 	let picks: (number | null)[] = e.items.map(() => null);
 	return mount(e, ctx, (redraw) => {
 		const a = ctx.answer;
 		if (a?.picks) {
 			let raw = 0;
-			const rows = e.items.map((it, i) => {
+			const rows = rowOrder.map((i) => {
+				const it = e.items[i];
 				const p = a.picks[i];
 				const good = p === it.correct;
 				if (good) raw++;
@@ -243,7 +251,8 @@ function classement(e: Extract<Epreuve, { type: 'appariement' | 'categories' }>,
 			if (n) submit.setAttribute('disabled', '');
 			else submit.removeAttribute('disabled');
 		};
-		const rows = e.items.map((it, i) => {
+		const rows = rowOrder.map((i) => {
+			const it = e.items[i];
 			const label = plain(it.html);
 			const set = (v: number | null) => {
 				picks[i] = v;
@@ -342,7 +351,15 @@ function ordre(e: Extract<Epreuve, { type: 'ordre' | 'frise-ordre' }>, ctx: Ctx)
 				consigne(e),
 				h('h3', { class: 'sub' }, 'Votre ordre'),
 				h('ol', { class: 'results' }, rows),
-				feedbackBlock([scoreLine(raw, labels.length, 'bien placés'), h('h3', { class: 'sub' }, 'Le bon ordre'), solution], e),
+				feedbackBlock(
+					[
+						scoreLine(raw, labels.length, 'bien placés'),
+						h('h3', { class: 'sub' }, 'Le bon ordre'),
+						solution,
+						ctx.rappel ? h('p', { class: 'note' }, `Rappel de fraîcheur${NB}: ${ctx.rappel}.`) : null,
+					],
+					e,
+				),
 				button('Recommencer', () => {
 					current = shuffle(labels, ctx.key + Date.now());
 					phase = frise ? 'frise' : 'ordre';
@@ -416,6 +433,13 @@ function ordre(e: Extract<Epreuve, { type: 'ordre' | 'frise-ordre' }>, ctx: Ctx)
 
 /* ---------- Cartes à retourner ---------- */
 
+/** Seule la face visible d'une carte est lue par les lecteurs d'écran. */
+export function flipFaces(btn: HTMLElement, versoVisible: boolean) {
+	const hide = (el: Element | null, hidden: boolean) => (hidden ? el?.setAttribute('aria-hidden', 'true') : el?.removeAttribute('aria-hidden'));
+	hide(btn.querySelector('.recto'), versoVisible);
+	hide(btn.querySelector('.verso'), !versoVisible);
+}
+
 function cartes(e: Extract<Epreuve, { type: 'cartes' }>, ctx: Ctx) {
 	return mount(e, ctx, (redraw) => {
 		const seen = new Set<number>(ctx.answer?.seen ?? []);
@@ -440,6 +464,7 @@ function cartes(e: Extract<Epreuve, { type: 'cartes' }>, ctx: Ctx) {
 									const btn = ev.currentTarget as HTMLButtonElement;
 									const on = btn.getAttribute('aria-pressed') !== 'true';
 									btn.setAttribute('aria-pressed', String(on));
+									flipFaces(btn, on);
 									if (on && !seen.has(i)) {
 										seen.add(i);
 										const done = seen.size === e.items.length;
@@ -454,8 +479,8 @@ function cartes(e: Extract<Epreuve, { type: 'cartes' }>, ctx: Ctx) {
 									}
 								},
 							},
-							h('span', { class: 'face recto' }, h('span', { html: c.recto })),
-							h('span', { class: 'face verso' }, h('span', { html: c.verso })),
+							h('span', { class: 'face recto', 'aria-hidden': seen.has(i) ? 'true' : null }, h('span', { html: c.recto })),
+							h('span', { class: 'face verso', 'aria-hidden': seen.has(i) ? null : 'true' }, h('span', { html: c.verso })),
 						),
 					),
 				),
@@ -496,7 +521,7 @@ function certitude(e: Extract<Epreuve, { type: 'certitude' }>, ctx: Ctx) {
 						h(
 							'p',
 							{ class: 'verdict' },
-							`${good ? 'Juste' : 'Faux'} : la réponse est « ${it.vrai ? 'Vrai' : 'Faux'} ». Certitude ${CERTITUDES[p.c]}, ${pts > 0 ? '+' : ''}${pts} point${Math.abs(pts) > 1 ? 's' : ''}.`,
+							`${good ? 'Juste' : 'Faux'} : la réponse est « ${it.vrai ? 'Vrai' : 'Faux'} ». Certitude ${CERTITUDES[p.c]}, ${pts > 0 ? '+' : pts < 0 ? '−' : ''}${Math.abs(pts)} point${Math.abs(pts) > 1 ? 's' : ''}.`,
 						),
 						h('p', { class: 'item-feedback', html: it.feedback }),
 					),
@@ -508,7 +533,7 @@ function certitude(e: Extract<Epreuve, { type: 'certitude' }>, ctx: Ctx) {
 				feedbackBlock(
 					[
 						scoreLine(justes, e.items.length),
-						h('p', { class: 'score' }, 'Score de calibration : ', h('strong', {}, `${points > 0 ? '+' : ''}${points}`), ` (de ${PERTE[2] * e.items.length} à +${GAIN[2] * e.items.length})`),
+						h('p', { class: 'score' }, 'Score de calibration : ', h('strong', {}, `${points > 0 ? '+' : points < 0 ? '−' : ''}${Math.abs(points)}`), ` (de −${-PERTE[2] * e.items.length} à +${GAIN[2] * e.items.length})`),
 					],
 					e,
 				),

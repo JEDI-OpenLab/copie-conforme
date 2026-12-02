@@ -4,7 +4,7 @@
 import { h, unwrap, plain, announce } from './dom';
 import * as store from './store';
 import { connect, type Tracker } from './tracking';
-import { renderEpreuve, doneOnView } from './epreuves';
+import { renderEpreuve, doneOnView, flipFaces } from './epreuves';
 import { CONTACT_URL } from './config';
 import type { GameData, Scene, Epreuve, FinId } from './types';
 
@@ -66,12 +66,18 @@ let saveTimer: number | undefined;
 function report() {
 	const main = mainPath();
 	const done = main.filter(complete).length;
+	// Score : les épreuves du parcours principal. Les accroches se jouent
+	// « avant toute lecture, sans note » et les hors-pistes sont facultatifs.
 	let raw = 0;
 	let max = 0;
-	for (const a of Object.values(store.get().answers)) {
-		if (a?.score) {
-			raw += a.score.raw;
-			max += a.score.max;
+	const answers = store.get().answers;
+	for (const s of main) {
+		for (const step of steps(s)) {
+			const a = step.kind === 'epreuve' && step.key !== 'accroche' ? answers[k(s, step)] : null;
+			if (a?.score) {
+				raw += a.score.raw;
+				max += a.score.max;
+			}
 		}
 	}
 	tracker.report({ progress: done / main.length, completed: badgeFinal(), score: max ? { raw, max } : undefined });
@@ -137,10 +143,11 @@ function carteView(s: Scene, earned: boolean, big = false) {
 			type: 'button',
 			class: `carte ${big ? 'carte-big' : ''}`,
 			'aria-pressed': 'false',
-			'aria-label': `Carte ${s.titre} : retourner`,
 			onclick: (ev: Event) => {
 				const b = ev.currentTarget as HTMLElement;
-				b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'));
+				const on = b.getAttribute('aria-pressed') !== 'true';
+				b.setAttribute('aria-pressed', String(on));
+				flipFaces(b, on);
 			},
 		},
 		h(
@@ -149,9 +156,9 @@ function carteView(s: Scene, earned: boolean, big = false) {
 			h('span', { class: 'carte-num' }, title),
 			h('strong', { class: 'carte-titre' }, s.titre),
 			h('span', { class: 'carte-idee', html: s.carte.recto }),
-			h('span', { class: 'carte-hint', 'aria-hidden': 'true' }, 'Retourner ↻'),
+			h('span', { class: 'carte-hint' }, h('span', { 'aria-hidden': 'true' }, 'Retourner ↻'), h('span', { class: 'sr-only' }, 'Carte à retourner')),
 		),
-		h('span', { class: 'face verso' }, h('span', { class: 'carte-num' }, 'Ce que la copie sait désormais'), h('span', { class: 'carte-copie', html: s.carte.verso })),
+		h('span', { class: 'face verso', 'aria-hidden': 'true' }, h('span', { class: 'carte-num' }, 'Ce que la copie sait désormais'), h('span', { class: 'carte-copie', html: s.carte.verso })),
 	);
 }
 
@@ -353,12 +360,28 @@ function reward(s: Scene) {
 	);
 }
 
+/** Ce que le joueur a produit dans la séquence et que la question du carnet
+ *  lui demande de reprendre (par exemple le résultat de la fiche). */
+function traces(s: Scene) {
+	const answers = store.get().answers;
+	const out: Node[] = [];
+	s.epreuves.forEach((e, i) => {
+		const a = answers[`${s.id}:e${i + 1}`];
+		if (e.type === 'fiche' && a?.validated) {
+			const oui = a.picks.filter((p: boolean) => p).length;
+			out.push(h('p', { class: 'hint' }, `Votre fiche « ${plain(e.nom)} »${a.outil ? ` (${a.outil})` : ''} : vous savez répondre à ${oui} question${oui > 1 ? 's' : ''} sur ${e.questions.length}.`));
+		}
+	});
+	return out.length ? out : null;
+}
+
 function finStep(s: Scene) {
 	const parts: (Node | null)[] = [];
 	if (s.denouement) parts.push(replique(s.denouement));
-	if (s.carnet) parts.push(h('section', { class: 'carnet', 'aria-label': 'Carnet d’enquête' }, h('h3', { class: 'sub' }, 'Le carnet d’enquête · Et dans mon cours ?'), carnetField(s)));
+	if (s.carnet) parts.push(h('section', { class: 'carnet', 'aria-label': 'Carnet d’enquête' }, h('h3', { class: 'sub' }, 'Le carnet d’enquête · Et dans mon cours ?'), traces(s), carnetField(s)));
 	parts.push(reward(s));
 	if (s.appel) parts.push(appel(s.appel));
+	if (s.billet) parts.push(h('p', { class: 'billet' }, 'Pour aller au fond : ', h('a', { href: s.billet.url, target: '_blank', rel: 'noopener' }, `lire le billet « ${s.billet.titre} »`), ` (${s.billet.date}).`));
 	if (s.transition) parts.push(replique(s.transition, 'transition'));
 	if (s.mentionFinale) parts.push(h('div', { class: 'mention', html: s.mentionFinale }));
 	return parts;
@@ -382,7 +405,7 @@ function sceneStep(s: Scene) {
 function entretienStep(s: Scene, onChange: () => void) {
 	const ent = s.entretien!;
 	const root = h('div', { class: 'entretien' });
-	type Line = { who: 'vous' | 'etudiant' | 'note' | 'revele'; html: string };
+	type Line = { who: 'vous' | 'etudiant' | 'note' | 'revele' | 'didascalie'; html: string };
 	let log: Line[] = [];
 	let node: 'n1' | 'apres-a' | 'apres-b' | 'apres-c' | 'n2' | 'fin' = 'n1';
 	let angle = 0;
@@ -409,7 +432,7 @@ function entretienStep(s: Scene, onChange: () => void) {
 				h(
 					'li',
 					{ class: `line line-${l.who}` },
-					h('span', { class: 'who' }, l.who === 'vous' ? 'Vous' : l.who === 'etudiant' ? 'L’étudiant·e' : l.who === 'revele' ? 'Ce que l’angle révèle' : 'Retour'),
+					l.who === 'didascalie' ? null : h('span', { class: 'who' }, l.who === 'vous' ? 'Vous' : l.who === 'etudiant' ? 'L’étudiant·e' : l.who === 'revele' ? 'Ce que l’angle révèle' : 'Retour'),
 					h('div', { html: l.html }),
 				),
 			),
@@ -446,7 +469,7 @@ function entretienStep(s: Scene, onChange: () => void) {
 		} else if (node === 'apres-b') {
 			prompt = h('p', { class: 'prompt', tabindex: '-1' }, 'Que faites-vous ?');
 			opt('Insister', () => {
-				say('vous', 'Vous insistez.');
+				say('didascalie', 'Vous insistez.');
 				end('proces');
 			});
 			opt('Changer d’approche', () => (node = 'n1'));
@@ -573,6 +596,7 @@ function viewScene(s: Scene, n: number | null) {
 					get answer() {
 						return store.get().answers[key];
 					},
+					rappel: e.type === 'frise-ordre' ? s.billet?.fraicheur : undefined,
 					save(answer, done) {
 						const was = complete(s);
 						store.update((st) => {

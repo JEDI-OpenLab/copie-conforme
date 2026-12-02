@@ -9,11 +9,13 @@ billet:
   titre: Avec quoi l'IA est-elle entraînée ?
   url: https://jediopenlab.hypotheses.org/411
   date: 20 août 2026
-  fraicheur: statuts juridiques au 18 août 2026 ; séquence la plus périssable, à revoir à chaque session
+  fraicheur: statuts juridiques au 18 août 2026
 apres: poids
 ---
 
 # Séquence 4 · La Matière
+
+<!-- Séquence la plus périssable : à revoir à chaque session (scénario détaillé). -->
 
 ## Thème
 

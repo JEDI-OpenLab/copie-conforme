@@ -65,7 +65,7 @@ copie-conforme/
 
 ## Le site
 
-Le site reprend les documents du dépôt sans les recopier : `scripts/sync-content.mjs` les adapte à chaque construction, et la page d'accueil lit l'état d'avancement ci-dessus et le journal de conception. Il est publié sur GitHub Pages à chaque push sur `main` (Settings → Pages → Source : « GitHub Actions »).
+Le site est organisé en parties : Jouer, Ingénierie pédagogique (les documents de conception, étape par étape), Développement (les textes du jeu, le code) et Le projet. Le site reprend les documents du dépôt sans les recopier : `scripts/sync-content.mjs` les adapte à chaque construction, et la page d'accueil lit l'état d'avancement ci-dessus et le journal de conception. Il est publié sur GitHub Pages à chaque push sur `main` (Settings → Pages → Source : « GitHub Actions »).
 
 ```bash
 npm install

@@ -5,12 +5,11 @@ import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const u = (p: string) => `${base}/${p}`;
-const depot = 'https://github.com/JEDI-OpenLab/copie-conforme';
 
 const livrables = [
 	{ t: 'Le jeu dans le navigateur', etat: 'Version de travail', d: 'Jouable sur ce site, sans compte ni serveur. La progression, les réponses et le carnet restent dans votre navigateur.', href: u('jeu/') },
 	{ t: 'Le paquet pour Moodle', etat: 'À venir', d: 'Le même jeu, empaqueté en SCORM pour Moodle 4.5 : l’avancement et le score sont transmis à Moodle.' },
-	{ t: 'Les textes des séquences', etat: 'Version de travail', d: 'La voix de la copie, les consignes et les feedbacks, un fichier par séquence, repris mot pour mot du scénario détaillé.', href: `${depot}/tree/main/sequences` },
+	{ t: 'Les textes des séquences', etat: 'Version de travail', d: 'La voix de la copie, les consignes et les feedbacks, un fichier par séquence, repris mot pour mot du scénario détaillé.', href: u('developpement/textes-du-jeu/') },
 ];
 ---
 

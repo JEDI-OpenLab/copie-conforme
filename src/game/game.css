@@ -1065,6 +1065,12 @@ textarea {
 	background: var(--surface);
 	border: 1px solid var(--line);
 }
+.line-didascalie {
+	max-width: 100%;
+	padding: 0.2rem 1rem;
+	font-style: italic;
+	color: var(--muted);
+}
 .line-note,
 .line-revele {
 	max-width: 100%;

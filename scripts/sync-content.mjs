@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const outDir = join(root, 'src/content/docs');
 const BASE = '/copie-conforme';
+const REPO = 'https://github.com/JEDI-OpenLab/copie-conforme';
 
 // Fichier source → route du site, et titre imposé le cas échéant
 const pages = {
@@ -21,6 +22,7 @@ const pages = {
 	'conception/scenario-detaille.md': { route: 'conception/scenario-detaille' },
 	'journal/journal-de-conception.md': { route: 'journal' },
 	'LICENSE.md': { route: 'licence' },
+	'sequences/README.md': { route: 'developpement/textes-du-jeu' },
 };
 
 function resolveTarget(fromFile, href) {
@@ -30,7 +32,10 @@ function resolveTarget(fromFile, href) {
 	const key = target === '.' ? 'README.md' : target;
 	const page = pages[key];
 	if (page) return `${BASE}/${page.route}/${hash ? '#' + hash : ''}`;
-	return null;
+	// Autre fichier ou dossier du dépôt (LICENSE-CODE.md, sequences/…) : sur GitHub
+	if (key.startsWith('..')) return null;
+	const kind = path.endsWith('/') || !/\.[a-z]+$/i.test(path) ? 'tree' : 'blob';
+	return `${REPO}/${kind}/main/${key}${hash ? '#' + hash : ''}`;
 }
 
 function transform(file, src, forcedTitle) {

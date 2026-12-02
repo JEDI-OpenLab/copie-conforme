@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+	<title>Copie conforme ?</title>
+	<rect x="10" y="4" width="44" height="56" rx="5" fill="#fbf8f1" stroke="#2a2620" stroke-width="3"/>
+	<text x="32" y="41" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="700" fill="#2a2620">17</text>
+	<ellipse cx="32" cy="33" rx="17" ry="13" fill="none" stroke="#a8261b" stroke-width="3.5" transform="rotate(-8 32 33)"/>
+</svg>

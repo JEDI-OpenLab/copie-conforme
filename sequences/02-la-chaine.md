@@ -63,7 +63,7 @@ Sous l'écran d'un téléphone, cinq étages. Huit étiquettes à placer.
 | Nvidia | Puces | |
 | La fonderie taïwanaise | Puces | |
 | Le gallium raffiné | Travail et matières | |
-| Les annotateurs payés à la tâche | Travail et matières | Pour les annotateurs, une précision : l'auteur des billets a lui-même fait ce travail, de 2006 à 2008. |
+| Les annotateurs payés à la tâche | Travail et matières | L'auteur des billets a lui-même fait ce travail, de 2006 à 2008. |
 
 ## L'épreuve : Le test de souveraineté
 

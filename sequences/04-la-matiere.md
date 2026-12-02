@@ -3,7 +3,7 @@ id: matiere
 type: sequence
 numero: 4
 titre: La Matière
-duree: 15 minutes
+duree: environ 10 minutes
 objectifs: OL4 ; OP4 (Appliquer)
 billet:
   titre: Avec quoi l'IA est-elle entraînée ?

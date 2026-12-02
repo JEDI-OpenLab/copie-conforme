@@ -12,8 +12,8 @@ const enCours = etapes.findIndex((e) => !e.fait);
 const dernieres = journal().slice(0, 3);
 
 const stats = [
-	{ n: '1 h 45', l: 'en capsules de 15 minutes, à son rythme' },
 	{ n: '6', l: 'séquences d’enquête, un prologue, un épilogue' },
+	{ n: '10 min', l: 'environ par séquence, à son rythme' },
 	{ n: '2', l: 'hors-pistes facultatifs' },
 	{ n: '8', l: 'billets du carnet JEDI-OpenLab comme matière première' },
 ];
@@ -21,9 +21,9 @@ const stats = [
 // La boucle d'une séquence (macro-scénario, § 6)
 const boucle = [
 	{ t: '1 min', d: 'La scène : la copie raconte' },
-	{ t: '2 min', d: 'L’accroche, avant toute lecture' },
-	{ t: '5 min', d: 'L’essentiel, en trois idées' },
-	{ t: '5 min', d: 'L’épreuve, corrigée et expliquée' },
+	{ t: '1 min', d: 'L’accroche, avant toute lecture' },
+	{ t: '2 à 3 min', d: 'L’essentiel, en trois idées' },
+	{ t: '3 à 4 min', d: 'L’épreuve, corrigée et expliquée' },
 	{ t: '1 min', d: 'Le carnet : « Et dans mon cours ? »' },
 	{ t: '1 min', d: 'La carte et le badge' },
 ];
@@ -105,7 +105,7 @@ const publics = [
 			<p class="kicker">Le parcours</p>
 			<h2>Six séquences, six cartes pour le dossier</h2>
 			<p class="intro">
-				Chaque séquence condense un billet publié en 15 minutes et se termine sur votre propre cours. Retournez une carte pour voir ce qu’elle
+				Chaque séquence condense un billet publié en une dizaine de minutes et se termine sur votre propre cours. Retournez une carte pour voir ce qu’elle
 				ajoute au dossier d’enquête.
 			</p>
 			<Cartes />
@@ -135,7 +135,7 @@ const publics = [
 
 		<section>
 			<p class="kicker">La mécanique</p>
-			<h2>La boucle de 15 minutes</h2>
+			<h2>La boucle d’une dizaine de minutes</h2>
 			<p class="intro">Chaque séquence répète la même boucle. Le joueur fait quelque chose, le jeu répond, l’apprenant comprend.</p>
 			<ol class="boucle">
 				{

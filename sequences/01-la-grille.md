@@ -3,7 +3,7 @@ id: grille
 type: sequence
 numero: 1
 titre: La Grille
-duree: 15 minutes
+duree: environ 10 minutes
 objectifs: OL4, OL7 ; OP1 (Appliquer)
 billet:
   titre: Peut-on encore interdire l'IA ?

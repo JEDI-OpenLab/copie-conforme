@@ -3,7 +3,7 @@ id: hors-piste-a
 type: hors-piste
 numero: A
 titre: Le présentiel deviendra-t-il un privilège ?
-duree: 10 minutes environ, à confirmer
+duree: 5 minutes environ, à confirmer
 objectifs: OL6 ; OP-A (Comprendre)
 billet:
   titre: Le présentiel deviendra-t-il un privilège ?

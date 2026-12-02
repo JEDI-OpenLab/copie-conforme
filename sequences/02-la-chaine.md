@@ -3,7 +3,7 @@ id: chaine
 type: sequence
 numero: 2
 titre: La Chaîne
-duree: 15 minutes
+duree: environ 10 minutes
 objectifs: OL4 ; OP2 (Analyser)
 billet:
   titre: À qui appartient l'IA qu'on utilise ?

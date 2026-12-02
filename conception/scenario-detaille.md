@@ -15,6 +15,7 @@
 | 1er octobre 2026 | Les fins de l'entretien sont redéfinies (§ 6, scène 7) | Le macro-scénario a été aligné le 7 octobre 2026 |
 | 20 octobre 2026 | Le jeu est développé d'abord sur le web, puis empaqueté en SCORM pour Moodle 4.5 | Les parties propres à Moodle sont marquées « mise en œuvre Moodle » (§ 3, § 4 et chaque scène) |
 | 2 décembre 2026 | Version web : le carnet et les cartes restent dans le navigateur (carnet exportable) ; les sondages n'y affichent pas de résultats agrégés, réservés à la version Moodle ; les appels à l'action sont de simples liens | Les textes du jeu passent dans `sequences/`, repris de ce document ; les feedbacks qui citent les collègues y sont marqués « Moodle » |
+| 2 décembre 2026 | Durées revues sur le contenu réel du jeu : un prologue d'environ 2 minutes, six séquences d'environ 10 minutes, un épilogue d'environ 5 minutes. On annonce la structure et la durée d'une séquence, pas de durée totale. Les durées réelles seront mesurées au test | Durée de chaque fiche scène, mode d'emploi du prologue, scripts audio de 2 à 3 minutes |
 
 Le 7 octobre 2026, le macro-scénario a été aligné sur ces décisions : la copie narratrice, l'étudiant·e anonyme, le Pôle Accompagnement pédagogique et les nouvelles fins de l'entretien.
 
@@ -128,7 +129,7 @@ Les textes en italique entre guillemets sont à dire ou afficher tels quels (voi
 
 ### Scène 0 · Prologue : la copie n° 17
 
-*5 minutes. Objectifs : OL2, OL7. Pas d'objectif pédagogique évalué : c'est un diagnostic. Aucun billet.*
+*Environ 2 minutes. Objectifs : OL2, OL7. Pas d'objectif pédagogique évalué : c'est un diagnostic. Aucun billet.*
 
 **Thème général.** L'entrée dans l'enquête.
 
@@ -156,9 +157,9 @@ Les textes en italique entre guillemets sont à dire ou afficher tels quels (voi
 
 **Dénouement (transition).** Une page « Mode d'emploi » :
 
-- six séquences de 15 minutes, deux hors-pistes facultatifs, un épilogue de 10 minutes ;
+- six séquences d'environ 10 minutes, deux hors-pistes facultatifs, un épilogue d'environ 5 minutes ;
 - deux rythmes : d'une traite, ou en feuilleton (une séquence par semaine) ;
-- trois niveaux de lecture : la carte (3 minutes), la séquence (15 minutes), le billet (45 minutes) ;
+- trois niveaux de lecture : la carte (3 minutes), la séquence (10 minutes), le billet (45 minutes) ;
 - un carnet d'enquête personnel (wiki) pour noter, à chaque séquence, ce qui change pour son cours ;
 - un avertissement de fraîcheur : les billets décrivent un état daté, entre mai et septembre 2026 ;
 - une mention sur les données : sondages anonymes, résultats agrégés utilisés par le Pôle Accompagnement pédagogique pour ajuster son offre ; le carnet est visible des gestionnaires du cours.
@@ -175,7 +176,7 @@ La séquence 1 s'ouvre.
 
 ### Scène 1 · La Grille
 
-*15 minutes. Objectifs : OL4, OL7 ; OP1 (Appliquer). Billet : [Peut-on encore interdire l'IA ?](https://jediopenlab.hypotheses.org/197), exemples valables au 27 mai 2026.*
+*Environ 10 minutes. Objectifs : OL4, OL7 ; OP1 (Appliquer). Billet : [Peut-on encore interdire l'IA ?](https://jediopenlab.hypotheses.org/197), exemples valables au 27 mai 2026.*
 
 **Thème général.** L'IA n'est plus un outil qu'on ouvre : c'est une couche des environnements numériques.
 
@@ -243,7 +244,7 @@ La séquence 1 s'ouvre.
 
 ### Scène 2 · La Chaîne
 
-*15 minutes. Objectifs : OL4 ; OP2 (Analyser). Billet : [À qui appartient l'IA qu'on utilise ?](https://jediopenlab.hypotheses.org/253), chiffres au 13 juillet 2026.*
+*Environ 10 minutes. Objectifs : OL4 ; OP2 (Analyser). Billet : [À qui appartient l'IA qu'on utilise ?](https://jediopenlab.hypotheses.org/253), chiffres au 13 juillet 2026.*
 
 **Thème général.** L'IA qu'on utilise n'appartient jamais à un seul acteur.
 
@@ -314,7 +315,7 @@ La séquence 1 s'ouvre.
 
 ### Scène 3 · Le Poids
 
-*15 minutes. Objectifs : OL4 ; OP3 (Évaluer). Billet : [Combien pèse une réponse d'IA ?](https://jediopenlab.hypotheses.org/383), estimations au 18 août 2026.*
+*Environ 10 minutes. Objectifs : OL4 ; OP3 (Évaluer). Billet : [Combien pèse une réponse d'IA ?](https://jediopenlab.hypotheses.org/383), estimations au 18 août 2026.*
 
 **Thème général.** L'empreinte d'une réponse d'IA : peu de chose à l'unité, beaucoup à l'échelle.
 
@@ -378,7 +379,7 @@ La séquence 1 s'ouvre.
 
 ### Scène 4 · La Matière
 
-*15 minutes. Objectifs : OL4 ; OP4 (Appliquer). Billet : [Avec quoi l'IA est-elle entraînée ?](https://jediopenlab.hypotheses.org/411), statuts juridiques au 18 août 2026. Séquence la plus périssable : à revoir à chaque session.*
+*Environ 10 minutes. Objectifs : OL4 ; OP4 (Appliquer). Billet : [Avec quoi l'IA est-elle entraînée ?](https://jediopenlab.hypotheses.org/411), statuts juridiques au 18 août 2026. Séquence la plus périssable : à revoir à chaque session.*
 
 **Thème général.** Ce que les modèles ingèrent : des œuvres, des communs, des traces, du travail.
 
@@ -440,7 +441,7 @@ La séquence 1 s'ouvre.
 
 ### Scène 5 · Le Motif
 
-*15 minutes. Objectifs : OL4, OL7 ; OP5 (Évaluer). Billet : [L'IA, dernier avatar du capitalocène ?](https://jediopenlab.hypotheses.org/421).*
+*Environ 10 minutes. Objectifs : OL4, OL7 ; OP5 (Évaluer). Billet : [L'IA, dernier avatar du capitalocène ?](https://jediopenlab.hypotheses.org/421).*
 
 **Thème général.** Un même motif à chaque étage, lu avec une grille d'économie politique, présentée avec ses limites.
 
@@ -503,7 +504,7 @@ La séquence 1 s'ouvre.
 
 ### Scène 6 · L'Effort
 
-*15 minutes. Objectifs : OL4, OL5 ; OP6 (Analyser). Billet : [Que devient l'apprendre quand la machine sait répondre ?](https://jediopenlab.hypotheses.org/438). Charnière du parcours.*
+*Environ 10 minutes. Objectifs : OL4, OL5 ; OP6 (Analyser). Billet : [Que devient l'apprendre quand la machine sait répondre ?](https://jediopenlab.hypotheses.org/438). Charnière du parcours.*
 
 **Thème général.** Le retournement : la vraie question n'est pas la triche, mais ce que la délégation fait à l'apprentissage.
 
@@ -565,7 +566,7 @@ La séquence 1 s'ouvre.
 
 ### Scène 7 · Épilogue : l'entretien
 
-*10 minutes. Objectifs : OL1, OL2, OL3 ; OP7 (Créer). Prolonge le billet 6.*
+*Environ 5 minutes. Objectifs : OL1, OL2, OL3 ; OP7 (Créer). Prolonge le billet 6.*
 
 **Thème général.** Le transfert : de l'enquête sur la copie à la conception de sa propre consigne.
 
@@ -621,7 +622,7 @@ Chaque fin pose la même question, au participant et non à l'étudiant·e : *�
 
 ### Scène B · Hors-piste : Itinéraire d'une IA pédagogique souveraine
 
-*10 minutes environ, à confirmer. Facultatif, s'ouvre après la séquence 2. Objectifs : OL6 ; OP-B (Comprendre). Billet : [Itinéraire d'une IA pédagogique souveraine](https://jediopenlab.hypotheses.org/209).*
+*5 minutes environ, à confirmer. Facultatif, s'ouvre après la séquence 2. Objectifs : OL6 ; OP-B (Comprendre). Billet : [Itinéraire d'une IA pédagogique souveraine](https://jediopenlab.hypotheses.org/209).*
 
 **Thème général.** Une IA qui sait se taire : la sobriété comme résultat d'ingénierie.
 
@@ -659,7 +660,7 @@ Puis : passer Doceria au test de souveraineté de la séquence 2.
 
 ### Scène A · Hors-piste : Le présentiel deviendra-t-il un privilège ?
 
-*10 minutes environ, à confirmer. Facultatif, s'ouvre après la séquence 3. Objectifs : OL6 ; OP-A (Comprendre). Billet : [Le présentiel deviendra-t-il un privilège ?](https://jediopenlab.hypotheses.org/379), état au 18 août 2026.*
+*5 minutes environ, à confirmer. Facultatif, s'ouvre après la séquence 3. Objectifs : OL6 ; OP-A (Comprendre). Billet : [Le présentiel deviendra-t-il un privilège ?](https://jediopenlab.hypotheses.org/379), état au 18 août 2026.*
 
 **Thème général.** Le dérèglement climatique et l'accès aux modalités de formation.
 
@@ -742,13 +743,13 @@ Le macro-scénario a été aligné le 7 octobre 2026 (personnage narrateur, nom 
 - [ ] Version du Moodle de Centrale Lille, pour confirmer les extensions du § 4.
 - [ ] Types H5P activés dans la banque de contenus (Branching Scenario, Timeline, Dialog Cards, Image Hotspots notamment).
 - [ ] Appel à l'action du hors-piste B : échange sur la démarche ou proposition de test de Doceria.
-- [ ] Durée réelle des hors-pistes, à mesurer au test.
+- [ ] Durée réelle des séquences et des hors-pistes, à mesurer au test.
 - [ ] Mise à jour de la fiche de conception et du macro-scénario en v0.2.
 
 ## 10. À produire au développement
 
 - Les banques de questions au format GIFT, avec leurs feedbacks complets.
-- Les scripts audio (5 minutes par séquence) et la voix de la copie.
+- Les scripts audio (2 à 3 minutes par séquence) et la voix de la copie.
 - Les diapositives « L'essentiel » de chaque séquence, avec renvoi au passage du billet.
 - Les visuels : la copie, les six cartes, la fiche récapitulative.
 - Le paramétrage Moodle : sections, achèvements, restrictions, badges, Rendez-vous.

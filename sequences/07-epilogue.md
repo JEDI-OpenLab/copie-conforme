@@ -3,7 +3,7 @@ id: epilogue
 type: epilogue
 numero: 7
 titre: L'entretien
-duree: 10 minutes
+duree: environ 5 minutes
 objectifs: OL1, OL2, OL3 ; OP7 (Créer). Prolonge le billet 6.
 apres: effort
 ---

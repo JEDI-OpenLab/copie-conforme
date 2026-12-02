@@ -3,7 +3,7 @@ id: prologue
 type: prologue
 numero: 0
 titre: La copie n° 17
-duree: 5 minutes
+duree: environ 2 minutes
 objectifs: "OL2, OL7. Pas d'objectif pédagogique évalué : c'est un diagnostic."
 ---
 
@@ -42,9 +42,9 @@ Que faites-vous en premier ?
 
 <!-- Version web (décision du 2 décembre 2026) : les deux dernières puces sont adaptées, à valider. Version Moodle : « un carnet d'enquête personnel (wiki) pour noter, à chaque séquence, ce qui change pour son cours » ; « une mention sur les données : sondages anonymes, résultats agrégés utilisés par le Pôle Accompagnement pédagogique pour ajuster son offre ; le carnet est visible des gestionnaires du cours ». -->
 
-- six séquences de 15 minutes, deux hors-pistes facultatifs, un épilogue de 10 minutes ;
+- six séquences d'environ 10 minutes, deux hors-pistes facultatifs, un épilogue d'environ 5 minutes ;
 - deux rythmes : d'une traite, ou en feuilleton (une séquence par semaine) ;
-- trois niveaux de lecture : la carte (3 minutes), la séquence (15 minutes), le billet (45 minutes) ;
+- trois niveaux de lecture : la carte (3 minutes), la séquence (10 minutes), le billet (45 minutes) ;
 - un avertissement de fraîcheur : les billets décrivent un état daté, entre mai et septembre 2026 ;
 - un carnet d'enquête personnel pour noter, à chaque séquence, ce qui change pour son cours ; il reste dans votre navigateur et s'exporte en un clic ;
 - une mention sur les données : vos réponses, vos notes et vos cartes restent dans votre navigateur ; rien n'est envoyé.

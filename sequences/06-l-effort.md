@@ -3,7 +3,7 @@ id: effort
 type: sequence
 numero: 6
 titre: L'Effort
-duree: 15 minutes
+duree: environ 10 minutes
 objectifs: OL4, OL5 ; OP6 (Analyser)
 billet:
   titre: Que devient l'apprendre quand la machine sait répondre ?

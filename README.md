@@ -22,7 +22,7 @@ Le dossier se referme sur la seule question qui reste : qu'est-ce qui, dans ma 
 | --- | --- |
 | Public | Enseignants et enseignants-chercheurs |
 | Modalité | Autoformation individuelle, à distance, asynchrone |
-| Durée | Environ 1 h 45 : un prologue, six séquences de 15 minutes, un épilogue ; deux hors-pistes facultatifs |
+| Durée | Un prologue, six séquences d'environ 10 minutes, un épilogue ; deux hors-pistes facultatifs. À son rythme : d'une traite, ou une séquence par semaine |
 | Plateforme | Jeu web (navigateur), puis paquet SCORM pour Moodle 4.5. Mise en œuvre Moodle : activités natives, H5P, badges |
 | Contenu | Une série de billets publiés sur le carnet [JEDI-OpenLab](https://jediopenlab.hypotheses.org/) (Hypothèses), une séquence par billet |
 | Méthode | ADDIE pour l'ingénierie, D.I.C.E. pour la conception du jeu |

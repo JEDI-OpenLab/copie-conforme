@@ -1,6 +1,6 @@
 # Macro-scénario · « Copie conforme ? »
 
-*Version 0.1 du 1er octobre 2026, révisée le 7 octobre 2026 (la copie n° 17 devient narratrice, fins de l'entretien alignées sur le scénario détaillé), document de travail. Fait suite à la fiche de conception v0.1.*
+*Version 0.1 du 1er octobre 2026, révisée le 7 octobre 2026 (la copie n° 17 devient narratrice, fins de l'entretien alignées sur le scénario détaillé) et le 2 décembre 2026 (durées), document de travail. Fait suite à la fiche de conception v0.1.*
 
 ---
 
@@ -16,7 +16,7 @@
 | But narratif | Comprendre d'où vient la copie n° 17, trop parfaite, qui raconte elle-même son enquête : elle connaît son texte mais ignore d'où elle vient |
 | Fin optimale | Fin complète : l'entretien explore les trois angles (les parties construites, la partie produite, les références non vérifiées) et montre que la même copie contient les trois. Vous repartez avec une consigne revue. |
 | Fins alternatives | Fin partielle : l'entretien se conclut sur un ou deux angles seulement. Fin du procès : l'entretien reste sur l'accusation. Chaque fin renvoie à la consigne, jamais à une sanction, et l'entretien se rejoue. |
-| Durée | Environ 1 h 45 : prologue (5 min), six séquences (15 min chacune), épilogue (10 min) ; deux hors-pistes facultatifs |
+| Durée | Un prologue (environ 2 min), six séquences d'environ 10 minutes, un épilogue (environ 5 min) ; deux hors-pistes facultatifs. On annonce la structure et la durée d'une séquence, pas de durée totale |
 
 ---
 
@@ -156,16 +156,16 @@ Le dossier est bouclé. Le prologue revient : votre premier réflexe, relu à l
 
 | N° | Séquence | Question du billet | Fonction dans le récit | Objectifs ludiques | Objectifs pédagogiques | Durée | S'ouvre après |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Prologue · La copie n° 17 | aucune | Exposition et élément perturbateur | OL2, OL7 | Diagnostic | 5 min | Inscription |
-| 1 | Séquence 1 · La Grille | Peut-on encore interdire l'IA ? | Première fausse piste : « une IA a-t-elle été utilisée ? » | OL4, OL7 | OP1 | 15 min | Prologue |
-| 2 | Séquence 2 · La Chaîne | À qui appartient l'IA qu'on utilise ? | Remonter vers l'outil | OL4 | OP2 | 15 min | Séquence 1 |
-| 3 | Séquence 3 · Le Poids | Combien pèse une réponse d'IA ? | Remonter vers l'infrastructure physique | OL4 | OP3 | 15 min | Séquence 2 |
-| 4 | Séquence 4 · La Matière | Avec quoi l'IA est-elle entraînée ? | Remonter vers les données | OL4 | OP4 | 15 min | Séquence 3 |
-| 5 | Séquence 5 · Le Motif | L'IA, dernier avatar du capitalocène ? | Relier les indices | OL4, OL7 | OP5 | 15 min | Séquence 4 |
-| 6 | Séquence 6 · L'Effort | Que devient l'apprendre quand la machine sait répondre ? | Retournement | OL4, OL5 | OP6 | 15 min | Séquence 5 |
-| 7 | Épilogue · L'entretien | Prolonge le billet 6 | Résolution et dénouement | OL1, OL2, OL3 | OP7 | 10 min | Séquence 6 |
-| A | Hors-piste A | Le présentiel deviendra-t-il un privilège ? | Quête secondaire | OL6 | OP-A | 10 min environ, à confirmer | Séquence 3 |
-| B | Hors-piste B | Itinéraire d'une IA pédagogique souveraine | Quête secondaire | OL6 | OP-B | 10 min environ, à confirmer | Séquence 2 |
+| 0 | Prologue · La copie n° 17 | aucune | Exposition et élément perturbateur | OL2, OL7 | Diagnostic | 2 min | Inscription |
+| 1 | Séquence 1 · La Grille | Peut-on encore interdire l'IA ? | Première fausse piste : « une IA a-t-elle été utilisée ? » | OL4, OL7 | OP1 | 10 min | Prologue |
+| 2 | Séquence 2 · La Chaîne | À qui appartient l'IA qu'on utilise ? | Remonter vers l'outil | OL4 | OP2 | 10 min | Séquence 1 |
+| 3 | Séquence 3 · Le Poids | Combien pèse une réponse d'IA ? | Remonter vers l'infrastructure physique | OL4 | OP3 | 10 min | Séquence 2 |
+| 4 | Séquence 4 · La Matière | Avec quoi l'IA est-elle entraînée ? | Remonter vers les données | OL4 | OP4 | 10 min | Séquence 3 |
+| 5 | Séquence 5 · Le Motif | L'IA, dernier avatar du capitalocène ? | Relier les indices | OL4, OL7 | OP5 | 10 min | Séquence 4 |
+| 6 | Séquence 6 · L'Effort | Que devient l'apprendre quand la machine sait répondre ? | Retournement | OL4, OL5 | OP6 | 10 min | Séquence 5 |
+| 7 | Épilogue · L'entretien | Prolonge le billet 6 | Résolution et dénouement | OL1, OL2, OL3 | OP7 | 5 min | Séquence 6 |
+| A | Hors-piste A | Le présentiel deviendra-t-il un privilège ? | Quête secondaire | OL6 | OP-A | 5 min environ, à confirmer | Séquence 3 |
+| B | Hors-piste B | Itinéraire d'une IA pédagogique souveraine | Quête secondaire | OL6 | OP-B | 5 min environ, à confirmer | Séquence 2 |
 
 ### Carte du parcours
 
@@ -188,14 +188,14 @@ Prologue : la copie n° 17
 
 ## 6. La boucle de jeu d'une séquence
 
-Chaque séquence répète la même boucle de 15 minutes. Chaque action produit une conséquence lisible : le joueur fait X, le jeu répond Y, l'apprenant comprend Z.
+Chaque séquence répète la même boucle d'environ 10 minutes. Chaque action produit une conséquence lisible : le joueur fait X, le jeu répond Y, l'apprenant comprend Z.
 
 | Temps | Le joueur fait | Le jeu répond | L'apprenant comprend |
 | --- | --- | --- | --- |
 | 1 min | Lit la scène | L'enquête avance d'un cran | Pourquoi cette question se pose maintenant |
-| 2 min | Répond à l'accroche avant toute lecture | Montre la réponse des collègues ou la bonne réponse | Où il se situe ; ce qu'il croyait savoir |
-| 5 min | Parcourt « L'essentiel » (trois idées) ou l'écoute | Renvoie au passage du billet dont chaque idée vient | Les notions clés du billet |
-| 5 min | Réussit l'épreuve | Corrige et explique chaque erreur | Comment la notion s'applique |
+| 1 min | Répond à l'accroche avant toute lecture | Montre la réponse des collègues ou la bonne réponse | Où il se situe ; ce qu'il croyait savoir |
+| 2 à 3 min | Parcourt « L'essentiel » (trois idées) ou l'écoute | Renvoie au passage du billet dont chaque idée vient | Les notions clés du billet |
+| 3 à 4 min | Réussit l'épreuve | Corrige et explique chaque erreur | Comment la notion s'applique |
 | 1 min | Écrit sa note « Et dans mon cours ? » | Range la note dans le carnet d'enquête | Ce que la notion change pour son enseignement |
 | 1 min | Reçoit la carte et le badge | Ouvre la séquence suivante | Ce qu'il retient de la séquence |
 | libre | Suit l'appel à l'action ou le lien vers le billet | Propose un rendez-vous ciblé ou le billet complet | Qu'il peut aller plus loin, seul ou accompagné |

@@ -4,6 +4,10 @@
 
 ---
 
+## 2 décembre 2026 · Des séquences d'une dizaine de minutes
+
+Mesurée sur les textes du jeu, une séquence se joue en 6 à 8 minutes, et non en 15 : la boucle prévoyait 5 minutes d'audio pour « L'essentiel », qui n'est pas encore écrit. Plutôt que d'allonger, le jeu annonce désormais sa structure (un prologue, six séquences d'environ 10 minutes, un épilogue) sans durée totale. « L'essentiel » visera 2 à 3 minutes. Les durées réelles seront mesurées au test.
+
 ## 2 décembre 2026 · Une version de travail jouable
 
 Le parcours complet se joue dans le navigateur, du prologue à l'entretien, hors-pistes compris. Les textes du jeu sont sortis du scénario détaillé, un fichier par séquence dans `sequences/`, et une vérification automatique s'assure qu'ils y figurent mot pour mot.

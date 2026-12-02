@@ -66,4 +66,4 @@ Le scénario détaillé ne donne pas encore ces textes ; le jeu fonctionne sans
 - **Séquence 3, L'essentiel** : définir « sidération » et « anesthésie », sur lesquelles porte la deuxième épreuve.
 - **Séquence 4, les cartes de la provenance** : elles se retournent sans que le joueur réponde d'abord. Pour l'objectif OP4 (Appliquer), une consigne pourrait demander de répondre à chaque question avant de retourner la carte.
 - **Séquence 5, les consignes** : celles de « Exploité ou approprié ? » et de « Quelle chose bon marché ? » répètent le titre de l'épreuve (le jeu ne les affiche donc pas) ; un retour pour l'accroche, qui n'affiche aucun texte dans la version web.
-- **Les audios** (5 minutes par séquence) et les visuels (la copie, les six cartes).
+- **Les audios** (2 à 3 minutes par séquence) et les visuels (la copie, les six cartes).

@@ -3,7 +3,7 @@ id: hors-piste-b
 type: hors-piste
 numero: B
 titre: Itinéraire d'une IA pédagogique souveraine
-duree: 10 minutes environ, à confirmer
+duree: 5 minutes environ, à confirmer
 objectifs: OL6 ; OP-B (Comprendre)
 billet:
   titre: Itinéraire d'une IA pédagogique souveraine

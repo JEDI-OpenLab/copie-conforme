@@ -3,7 +3,7 @@ id: poids
 type: sequence
 numero: 3
 titre: Le Poids
-duree: 15 minutes
+duree: environ 10 minutes
 objectifs: OL4 ; OP3 (Évaluer)
 billet:
   titre: Combien pèse une réponse d'IA ?

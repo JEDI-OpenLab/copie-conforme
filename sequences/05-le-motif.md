@@ -3,7 +3,7 @@ id: motif
 type: sequence
 numero: 5
 titre: Le Motif
-duree: 15 minutes
+duree: environ 10 minutes
 objectifs: OL4, OL7 ; OP5 (Évaluer)
 billet:
   titre: L'IA, dernier avatar du capitalocène ?

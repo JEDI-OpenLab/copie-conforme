@@ -8,7 +8,7 @@
 | Conception            | Jean Debaecker, ingénieur pédagogique, Centrale Lille                                  |
 | Public                | Enseignants et enseignants-chercheurs de Centrale Lille                                |
 | Modalité              | Autoformation individuelle, à distance, asynchrone                                     |
-| Durée                 | Environ 1 h 45, en capsules de 15 minutes, plus deux hors-pistes facultatifs           |
+| Durée                 | Un prologue, six séquences d'environ 10 minutes, un épilogue, plus deux hors-pistes facultatifs |
 | Support               | Jeu web, puis Moodle de Centrale Lille (paquet SCORM 4.5) : mise en œuvre en activités natives, H5P, badges                              |
 | Matière première      | Huit billets publiés du carnet JEDI-OpenLab (Hypothèses), texte sous licence CC BY 4.0 |
 | Méthode de conception | ADDIE pour le cadre d'ingénierie, D.I.C.E. pour la conception du jeu                   |
@@ -39,7 +39,7 @@ Comment permettre à des enseignants pressés de s'approprier, en autoformation,
 
 ### 1.4 Proposition
 
-Un serious game narratif d'autoformation : une enquête en six séquences sur une réponse d'IA arrivée dans une copie. Chaque séquence condense un billet publié en 15 minutes et se termine sur le cours du participant.
+Un serious game narratif d'autoformation : une enquête en six séquences sur une réponse d'IA arrivée dans une copie. Chaque séquence condense un billet publié en une dizaine de minutes et se termine sur le cours du participant.
 
 ### 1.5 Profil du public
 
@@ -197,7 +197,7 @@ Selon le modèle G/P/S de Djaouti, Alvarez et Jessel : *Gameplay*, jeu à objec
 | Forum | Débat facultatif de la séquence 5 ; défi de la semaine | Natif |
 | Badges | Une carte par séquence, un badge « Hors-piste », un badge final | Natif, à activer |
 | H5P (mise en œuvre Moodle) | Course Presentation, Drag and Drop, Sort the Paragraphs, Single Choice Set, Timeline, Dialog Cards, Image Hotspots, Branching Scenario | Types activés à vérifier |
-| Médias | Audio de 5 minutes par séquence ; cartes illustrées ; fiche récapitulative PDF | À produire |
+| Médias | Audio de 2 à 3 minutes par séquence ; cartes illustrées ; fiche récapitulative PDF | À produire |
 | Ressources humaines | Conception et voix ; service pour les rendez-vous et ateliers ; trois à cinq collègues testeurs | |
 | Licence | Contenus exportables (paquets SCORM et H5P, questions GIFT) pour une diffusion en ressource éducative libre sur le GitHub JEDI-OpenLab | Texte des billets sous CC BY 4.0 |
 

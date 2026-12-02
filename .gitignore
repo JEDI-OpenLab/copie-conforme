@@ -7,3 +7,4 @@ src/content/docs/
 
 # Brouillons de conception : jamais publiés
 _prive/
+__pycache__/

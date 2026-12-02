@@ -41,7 +41,9 @@ Le dossier se referme sur la seule question qui reste : qu'est-ce qui, dans ma 
 | Analyse | [Fiche de conception](conception/fiche-de-conception.md) | Version 0.1 |
 | Design | [Macro-scénario](conception/macro-scenario.md) | Version 0.1 |
 | Design | [Scénario détaillé](conception/scenario-detaille.md) | Version 0.1 |
-| Développement | Pilote : prologue et séquence 1 | À venir |
+| Développement | [Jeu web : parcours complet](https://jedi-openlab.github.io/copie-conforme/jeu/) | Version de travail |
+| Développement | Textes à finaliser, audios et visuels | À venir |
+| Développement | Paquet SCORM pour Moodle 4.5 | À venir |
 | Implémentation | Test avec des enseignants volontaires | À venir |
 | Évaluation | Bilan et version suivante | À venir |
 
@@ -55,8 +57,9 @@ copie-conforme/
   LICENSE.md         licence
   journal/           journal de conception daté
   conception/        fiche de conception, macro-scénario, scénario détaillé
-  sequences/         textes, diapositives, scripts audio, questions GIFT (à venir)
+  sequences/         textes du jeu, un fichier par séquence (format décrit dans sequences/README.md)
   moodle/            paquet SCORM pour Moodle 4.5 (à venir)
+  src/game/          jeu web : moteur, épreuves, sauvegarde, couche de suivi SCORM
   src/, scripts/     site du projet (Astro Starlight), construit à partir des fichiers Markdown
 ```
 
@@ -69,9 +72,11 @@ npm install
 npm run dev
 ```
 
+Le jeu est publié à l'adresse `/jeu/`. Il lit les textes de `sequences/` à la construction : il suffit de modifier ces fichiers pour modifier le jeu. `npm run check` vérifie que chaque texte de `sequences/` figure mot pour mot dans le scénario détaillé, et signale à part les passages adaptés à la version web.
+
 ## Adapter le jeu
 
-Les appels à l'action renvoient au service d'accompagnement de Centrale Lille : remplacez-le par le vôtre. Les contenus datés (chiffres, contentieux, produits cités) correspondent à l'état des billets à leur date de publication ; ils sont à revoir avant chaque réutilisation.
+Les appels à l'action renvoient au service d'accompagnement de Centrale Lille : remplacez-le par le vôtre, dans les textes de `sequences/` et, pour le lien de prise de contact, dans `src/game/config.ts` (`CONTACT_URL`). Les contenus datés (chiffres, contentieux, produits cités) correspondent à l'état des billets à leur date de publication ; ils sont à revoir avant chaque réutilisation.
 
 ## Sources
 
@@ -92,6 +97,6 @@ La méthode s'appuie sur le dépôt `game-design-pedagogique` de JEDI-OpenLab.
 
 Ce projet est une ressource éducative libre (REL) au sens de la Recommandation UNESCO de 2019.
 
-Sauf mention contraire, les contenus originaux sont placés sous licence Creative Commons Attribution 4.0 International (CC BY 4.0). Voir [LICENSE.md](LICENSE.md).
+Sauf mention contraire, les contenus originaux sont placés sous licence Creative Commons Attribution 4.0 International (CC BY 4.0). Voir [LICENSE.md](LICENSE.md). Le code du site et du jeu est sous licence MIT : voir [LICENSE-CODE.md](LICENSE-CODE.md).
 
 Les contenus tiers conservent leurs droits et licences propres.

@@ -6,10 +6,18 @@
     "sync": "node scripts/sync-content.mjs",
     "dev": "npm run sync && astro dev",
     "build": "npm run sync && astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "check": "node scripts/check-sequences.mjs"
   },
   "dependencies": {
     "@astrojs/starlight": "^0.39.3",
-    "astro": "^6.4.8"
+    "astro": "^6.4.8",
+    "hast-util-to-html": "^9.0.5",
+    "mdast-util-from-markdown": "^2.1.0",
+    "mdast-util-gfm": "^3.1.0",
+    "mdast-util-to-hast": "^13.2.1",
+    "mdast-util-to-string": "^4.0.0",
+    "micromark-extension-gfm": "^3.0.0",
+    "yaml": "^2.9.1"
   }
 }

@@ -1,56 +1,73 @@
 ---
-// Page du jeu : tant que le pilote n'est pas produit, elle dit ce qui sera
-// publié ici et où en est la production (tableau du README).
+// Page « Jouer » : l'entrée vers le jeu web (/jeu/), son état et ce qui
+// change entre la version web et la version Moodle.
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
-import { avancement } from '../data/projet';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const u = (p: string) => `${base}/${p}`;
-const pilote = avancement().find((e) => /pilote/i.test(e.livrable));
+const depot = 'https://github.com/JEDI-OpenLab/copie-conforme';
 
 const livrables = [
-	{ t: 'Le jeu dans le navigateur', d: 'Jouable sur ce site, sans compte ni serveur. La progression reste dans votre navigateur.' },
-	{ t: 'Le paquet pour Moodle', d: 'Le même jeu, empaqueté en SCORM pour le cours Moodle 4.5 : l’avancement et le score sont transmis à Moodle.' },
-	{ t: 'Les textes des séquences', d: 'La voix de la copie, les feedbacks, les diapositives « L’essentiel » et les scripts audio, repris des documents de conception.' },
+	{ t: 'Le jeu dans le navigateur', etat: 'Version de travail', d: 'Jouable sur ce site, sans compte ni serveur. La progression, les réponses et le carnet restent dans votre navigateur.', href: u('jeu/') },
+	{ t: 'Le paquet pour Moodle', etat: 'À venir', d: 'Le même jeu, empaqueté en SCORM pour Moodle 4.5 : l’avancement et le score sont transmis à Moodle.' },
+	{ t: 'Les textes des séquences', etat: 'Version de travail', d: 'La voix de la copie, les consignes et les feedbacks, un fichier par séquence, repris mot pour mot du scénario détaillé.', href: `${depot}/tree/main/sequences` },
 ];
 ---
 
 <StarlightPage
 	frontmatter={{
 		title: 'Jouer',
-		description: 'Où et comment jouer à « Copie conforme ? », et ce qui sera publié ici.',
+		description: 'Jouer à « Copie conforme ? » dans le navigateur, et ce qui change dans la version Moodle.',
 	}}
 >
 	<div class="banner">
 		<span class="dot" aria-hidden="true"></span>
 		<div>
-			<strong>Le jeu n’est pas encore jouable.</strong>
+			<strong>Version de travail jouable.</strong>
 			<span>
-				Prochaine étape : {pilote ? pilote.livrable.toLowerCase() : 'le pilote'} ({pilote ? pilote.etat.toLowerCase() : 'à venir'}). Il sera
-				publié ici dès sa production, avant le test avec des enseignants volontaires.
+				Le parcours complet se joue, du prologue à l’entretien. Certains textes sont encore provisoires (les diapositives « L’essentiel »,
+				quelques exemples) ; les audios et les visuels viendront ensuite.
 			</span>
 		</div>
 	</div>
 
-	<h2>Ce qui sera publié ici</h2>
+	<p class="go">
+		<a class="play" href={u('jeu/')}>Jouer dans le navigateur →</a>
+		<span>Environ 1 h 45 en tout, par séquences de 15 minutes. Vous pouvez vous arrêter et reprendre : le jeu garde votre place.</span>
+	</p>
+
+	<h2>Ce qui est publié ici</h2>
 	<p>
-		Le jeu est développé d’abord ici, sur le dépôt, puis installé sur Moodle. Le dépôt publiera de quoi jouer et de quoi réutiliser le jeu :
+		Le jeu est développé d’abord ici, sur le dépôt, puis installé sur Moodle. Le dépôt publie de quoi jouer et de quoi réutiliser le jeu :
 	</p>
 	<ul class="liv">
 		{
 			livrables.map((l) => (
 				<li>
-					<strong>{l.t}</strong>
+					<strong>{l.href ? <a href={l.href}>{l.t}</a> : l.t}</strong>
+					<em>{l.etat}</em>
 					<span>{l.d}</span>
 				</li>
 			))
 		}
 	</ul>
 
-	<h2>En attendant</h2>
+	<h2>Version web et version Moodle</h2>
+	<p>Le jeu est le même. Ce qui, sur Moodle, repose sur la plateforme se présente autrement dans le navigateur :</p>
 	<ul>
 		<li>
-			Lire le <a href={u('conception/scenario-detaille/')}>scénario détaillé</a> : chaque scène y est écrite, avec la voix de la copie, les
+			<strong>Les sondages.</strong> Votre réponse est enregistrée, mais la répartition anonyme des réponses de vos collègues ne s’affiche
+			que sur Moodle.
+		</li>
+		<li><strong>Le carnet d’enquête.</strong> Il reste dans votre navigateur ; vous pouvez le télécharger ou l’imprimer.</li>
+		<li><strong>Les cartes et les badges.</strong> Ils se gagnent de la même façon et se rangent dans le dossier du jeu.</li>
+		<li><strong>Les appels à l’action.</strong> Ils renvoient vers le service d’accompagnement pédagogique de votre établissement.</li>
+	</ul>
+
+	<h2>Pour aller plus loin</h2>
+	<ul>
+		<li>
+			Lire le <a href={u('conception/scenario-detaille/')}>scénario détaillé</a> : chaque scène y est écrite, avec la voix de la copie, les
 			épreuves et leurs feedbacks.
 		</li>
 		<li>
@@ -105,6 +122,31 @@ const livrables = [
 	}
 	.liv strong {
 		color: var(--sl-color-white);
+	}
+	.liv em {
+		font-style: normal;
+		font-size: var(--sl-text-xs);
+		font-weight: 600;
+		color: var(--sl-color-accent-high);
+	}
+	.go {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.75rem 1.25rem;
+	}
+	.play {
+		display: inline-block;
+		padding: 0.7rem 1.3rem;
+		border-radius: 999px;
+		background: var(--sl-color-accent);
+		color: var(--sl-color-black);
+		font-weight: 700;
+		text-decoration: none;
+	}
+	.go span {
+		color: var(--sl-color-gray-2);
+		font-size: var(--sl-text-sm);
 	}
 	.liv span {
 		color: var(--sl-color-gray-2);

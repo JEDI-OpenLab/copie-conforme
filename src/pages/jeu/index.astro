@@ -1,0 +1,38 @@
+---
+// Le jeu web : une page autonome, hors du gabarit du site, pour pouvoir être
+// empaquetée telle quelle en SCORM plus tard. Les textes sont lus dans
+// sequences/*.md à la construction (src/game/content.ts).
+import { loadGame } from '../../game/content';
+import '../../game/game.css';
+
+const data = loadGame();
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+// Le JSON est placé dans une balise <script> : on neutralise « < ».
+const json = JSON.stringify(data).replace(/</g, '\\u003c');
+---
+
+<!doctype html>
+<html lang="fr">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Copie conforme ? · Le jeu</title>
+		<meta name="description" content="Serious game d'autoformation pour les enseignants du supérieur : une enquête sur une réponse d'IA." />
+		<link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
+	</head>
+	<body>
+		<div id="app" data-site={`${base}/`}>
+			<noscript>
+				<p style="max-width:40rem;margin:3rem auto;padding:0 1rem">
+					Le jeu a besoin de JavaScript. Les textes du jeu restent lisibles sur le site du projet :
+					<a href={`${base}/conception/scenario-detaille/`}>le scénario détaillé</a>.
+				</p>
+			</noscript>
+		</div>
+		<script type="application/json" id="game-data" set:html={json} />
+		<script>
+			import { boot } from '../../game/engine';
+			boot();
+		</script>
+	</body>
+</html>

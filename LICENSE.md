@@ -6,6 +6,8 @@ Sauf mention contraire, les contenus originaux sont placés sous licence **Creat
 
 Les contenus tiers conservent leurs droits et licences propres.
 
+Le code du site et du jeu (dossiers `src/` et `scripts/`) est placé sous licence **MIT** : voir `LICENSE-CODE.md`.
+
 Voir le site principal de JEDI-OpenLab pour plus d'informations.
 
 Texte officiel de la licence CC BY 4.0 : <https://creativecommons.org/licenses/by/4.0/deed.fr>

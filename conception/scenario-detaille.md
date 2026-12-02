@@ -13,6 +13,8 @@
 | 1er octobre 2026 | Le service s'appelle le **Pôle Accompagnement pédagogique** | Tous les appels à l'action le nomment |
 | 1er octobre 2026 | Activités Moodle disponibles : celles de l'écran « Ajouter une activité ou ressource » de Centrale Lille ; extensions officielles possibles sur demande | § 3 et § 4 |
 | 1er octobre 2026 | Les fins de l'entretien sont redéfinies (§ 6, scène 7) | Le macro-scénario a été aligné le 7 octobre 2026 |
+| 20 octobre 2026 | Le jeu est développé d'abord sur le web, puis empaqueté en SCORM pour Moodle 4.5 | Les parties propres à Moodle sont marquées « mise en œuvre Moodle » (§ 3, § 4 et chaque scène) |
+| 2 décembre 2026 | Version web : le carnet et les cartes restent dans le navigateur (carnet exportable) ; les sondages n'y affichent pas de résultats agrégés, réservés à la version Moodle ; les appels à l'action sont de simples liens | Les textes du jeu passent dans `sequences/`, repris de ce document ; les feedbacks qui citent les collègues y sont marqués « Moodle » |
 
 Le 7 octobre 2026, le macro-scénario a été aligné sur ces décisions : la copie narratrice, l'étudiant·e anonyme, le Pôle Accompagnement pédagogique et les nouvelles fins de l'entretien.
 

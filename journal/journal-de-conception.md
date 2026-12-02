@@ -4,6 +4,14 @@
 
 ---
 
+## 2 décembre 2026 · Une version de travail jouable
+
+Le parcours complet se joue dans le navigateur, du prologue à l'entretien, hors-pistes compris. Les textes du jeu sont sortis du scénario détaillé, un fichier par séquence dans `sequences/`, et une vérification automatique s'assure qu'ils y figurent mot pour mot.
+
+- **Adaptations web** : le carnet d'enquête, les cartes et les badges restent dans le navigateur, le carnet se télécharge ; les sondages enregistrent la réponse sans afficher la répartition des collègues, réservée à Moodle ; les appels à l'action sont de simples liens.
+- **Accessibilité** : tout se joue au clavier ; les classements se font par listes et par boutons « monter » et « descendre », sans glisser-déposer.
+- **Reste à faire** : finaliser les textes provisoires (diapositives « L'essentiel », exemples), produire les audios et les visuels, puis le paquet SCORM.
+
 ## 20 octobre 2026 · Le jeu d'abord sur le web
 
 Le jeu est développé d'abord sur le dépôt, jouable dans le navigateur, puis empaqueté en SCORM pour le cours Moodle 4.5. Les passages qui concernent Moodle (activités, extensions, paramétrage) sont marqués comme tels dans les documents de conception.

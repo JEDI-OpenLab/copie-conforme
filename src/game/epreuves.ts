@@ -5,6 +5,7 @@
 // de choix et des boutons « monter » et « descendre ».
 import { h, unwrap, plain, shuffle, announce } from './dom';
 import type { Epreuve } from './types';
+import type { AideId } from './aides';
 
 export type Ctx = {
 	key: string;
@@ -16,6 +17,8 @@ export type Ctx = {
 };
 
 const NB = '\u00a0';
+/** Au-delà de trois options, un classement se fait par listes déroulantes. */
+const INLINE_MAX = 3;
 const OK = '✓';
 const KO = '✗';
 
@@ -38,10 +41,11 @@ const scoreLine = (raw: number, max: number, unit = 'justes') =>
 const button = (label: string, onclick: () => void, opts: Record<string, unknown> = {}) =>
 	h('button', { type: 'button', class: 'btn', onclick, ...opts }, label);
 
-function mount(e: Epreuve, ctx: Ctx, draw: (redraw: (focusFeedback?: boolean) => void) => Node[]) {
+function mount(e: Epreuve, ctx: Ctx, draw: (redraw: (focusFeedback?: boolean) => void) => (Node | null)[]) {
 	const root = h('div', { class: `epreuve epreuve-${e.type}` });
 	const redraw = (focusFeedback = false) => {
-		root.replaceChildren(...draw(redraw));
+		// Une consigne absente (null) ne doit pas s'afficher en toutes lettres.
+		root.replaceChildren(...(draw(redraw).filter(Boolean) as Node[]));
 		if (focusFeedback) (root.querySelector('.feedback') as HTMLElement | null)?.focus();
 	};
 	redraw();
@@ -192,7 +196,7 @@ function classement(e: Extract<Epreuve, { type: 'appariement' | 'categories' }>,
 	// Les tableaux de catégories sont rangés par catégorie : on présente les
 	// éléments dans un ordre mélangé, toujours le même, pour ne pas souffler la réponse.
 	const rowOrder = e.type === 'categories' ? shuffle(e.items, `${ctx.key}:items`) : e.items.map((_, i) => i);
-	const inline = e.options.length <= 3;
+	const inline = e.options.length <= INLINE_MAX;
 	let picks: (number | null)[] = e.items.map(() => null);
 	return mount(e, ctx, (redraw) => {
 		const a = ctx.answer;
@@ -708,3 +712,46 @@ export function renderEpreuve(e: Epreuve, ctx: Ctx): HTMLElement {
 
 /** Une épreuve « info » se termine en la lisant ; les autres, en y répondant. */
 export const doneOnView = (e: Epreuve) => e.type === 'info';
+
+/** Les aides qui expliquent comment répondre à une épreuve (aucune pour une information). */
+export function aideType(e: Epreuve): AideId[] {
+	switch (e.type) {
+		case 'sondage':
+			return ['sondage'];
+		case 'choix-unique':
+		case 'choix-multiple':
+			return [e.type, 'epreuve'];
+		case 'appariement':
+		case 'categories':
+			return [e.options.length <= INLINE_MAX ? 'boutons' : 'liste', 'epreuve'];
+		case 'ordre':
+			return ['ordre', 'epreuve'];
+		case 'frise-ordre':
+			return ['frise', 'epreuve'];
+		case 'cartes':
+			return ['cartes-epreuve'];
+		case 'certitude':
+			return ['certitude', 'epreuve'];
+		case 'fiche':
+			return ['fiche'];
+		case 'info':
+			return [];
+	}
+}
+
+/** Ce qu'il reste à faire pour pouvoir continuer, dit en clair sous le bouton. */
+export function pourContinuer(e: Epreuve): string {
+	switch (e.type) {
+		case 'sondage':
+			return 'Pour continuer, choisissez une réponse puis « Répondre ».';
+		case 'cartes':
+			return 'Pour continuer, retournez toutes les cartes.';
+		case 'fiche':
+			return 'Pour continuer, renseignez la fiche puis validez-la.';
+		case 'ordre':
+		case 'frise-ordre':
+			return 'Pour continuer, remettez les éléments dans l’ordre puis validez.';
+		default:
+			return 'Pour continuer, répondez puis validez.';
+	}
+}

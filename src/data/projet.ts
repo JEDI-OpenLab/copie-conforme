@@ -49,6 +49,7 @@ export function journal(): Entree[] {
 		const texte = para
 			.replace(/^- /gm, '')
 			.replace(/\*\*([^*]+)\*\*/g, '$1')
+			.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
 			.replace(/\s+/g, ' ')
 			.trim();
 		entries.push({ date, titre, texte });

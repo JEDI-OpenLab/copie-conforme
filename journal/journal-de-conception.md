@@ -4,6 +4,12 @@
 
 ---
 
+## 2 décembre 2026 · Les objectifs en page d'accueil, des aides dans le jeu
+
+La page d'accueil présente désormais l'objectif général et les objectifs spécifiques du jeu, repris de la fiche de conception, et leur correspondance avec le référentiel de compétences en IA pour les enseignants de l'UNESCO. Un nouveau document, [Objectifs et compétences en IA](../conception/referentiel-ia.md), détaille cette lecture : sur quinze compétences, six travaillées, six en partie, trois hors du jeu. Le jeu forme à l'IA, pas par l'IA. Cette lecture reste à valider.
+
+Dans le jeu, un bouton « ? » à côté de chaque titre ouvre une aide sur l'étape en cours et sur la manière de répondre ; chaque aide s'ouvre d'office la première fois. Une page « Aide » les rassemble, avec les raccourcis clavier, et le bouton « Continuer » dit en clair ce qu'il reste à faire quand il est inactif.
+
 ## 2 décembre 2026 · Des séquences d'une dizaine de minutes
 
 Mesurée sur les textes du jeu, une séquence se joue en 6 à 8 minutes, et non en 15 : la boucle prévoyait 5 minutes d'audio pour « L'essentiel », qui n'est pas encore écrit. Plutôt que d'allonger, le jeu annonce désormais sa structure (un prologue, six séquences d'environ 10 minutes, un épilogue) sans durée totale. « L'essentiel » visera 2 à 3 minutes. Les durées réelles seront mesurées au test.

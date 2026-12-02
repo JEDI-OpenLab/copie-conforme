@@ -4,7 +4,9 @@
 import { h, unwrap, plain, announce } from './dom';
 import * as store from './store';
 import { connect, type Tracker } from './tracking';
-import { renderEpreuve, doneOnView, flipFaces } from './epreuves';
+import { renderEpreuve, doneOnView, flipFaces, aideType, pourContinuer } from './epreuves';
+import { avecAide, aideTexte, revoirAides } from './aide';
+import { AIDES, PAGE_AIDE, CLAVIER, type AideId } from './aides';
 import { CONTACT_URL } from './config';
 import type { GameData, Scene, Epreuve, FinId } from './types';
 
@@ -271,7 +273,7 @@ function viewDossier() {
 		h(
 			'section',
 			{ 'aria-labelledby': 'h-parcours' },
-			h('h2', { id: 'h-parcours' }, 'Le parcours'),
+			avecAide(h('h2', { id: 'h-parcours' }, 'Le parcours'), 'parcours'),
 			h('ol', { class: 'parcours' }, mainPath().map(sceneRow)),
 			h('h3', { class: 'sub' }, 'Facultatif'),
 			h('ul', { class: 'parcours' }, horsPistes().map(sceneRow)),
@@ -279,14 +281,14 @@ function viewDossier() {
 		h(
 			'section',
 			{ 'aria-labelledby': 'h-cartes' },
-			h('h2', { id: 'h-cartes' }, 'Les cartes du dossier'),
+			avecAide(h('h2', { id: 'h-cartes' }, 'Les cartes du dossier'), 'cartes', false),
 			h('p', { class: 'hint' }, `${sequences().filter(complete).length} carte${sequences().filter(complete).length > 1 ? 's' : ''} sur ${sequences().length}. Une carte se gagne en terminant l’épreuve de la séquence et en écrivant sa note au carnet.`),
 			h('ul', { class: 'cartes' }, sequences().map((s) => h('li', {}, carteView(s, complete(s))))),
 		),
 		h(
 			'section',
 			{ 'aria-labelledby': 'h-badges' },
-			h('h2', { id: 'h-badges' }, 'Les badges'),
+			avecAide(h('h2', { id: 'h-badges' }, 'Les badges'), 'badges', false),
 			h(
 				'ul',
 				{ class: 'badges' },
@@ -297,7 +299,7 @@ function viewDossier() {
 		h(
 			'section',
 			{ class: 'tools', 'aria-label': 'Votre progression' },
-			h('p', { class: 'hint' }, 'Votre progression, vos réponses et vos notes restent dans ce navigateur. Rien n’est envoyé.'),
+			avecAide(h('p', { class: 'hint' }, 'Votre progression, vos réponses et vos notes restent dans ce navigateur. Rien n’est envoyé.'), 'donnees', false),
 			h(
 				'div',
 				{ class: 'ctas' },
@@ -326,6 +328,26 @@ function viewDossier() {
 }
 
 /* ---------- Vue : une scène ---------- */
+
+/** Les aides d'une étape : ce qu'elle est, puis comment y répondre. */
+function aideEtape(s: Scene, step: Step): AideId[] {
+	switch (step.kind) {
+		case 'scene':
+			return ['scene'];
+		case 'essentiel':
+			return ['essentiel'];
+		case 'mode':
+			return ['mode'];
+		case 'entretien':
+			return ['entretien'];
+		case 'fin':
+			return [s.carte ? 'fin' : s.carnet ? 'fin-carnet' : 'denouement'];
+		case 'epreuve': {
+			const type = aideType(step.epreuve!);
+			return step.key === 'accroche' ? ['accroche', ...type.filter((id) => id !== 'epreuve')] : type;
+		}
+	}
+}
 
 function stepper(s: Scene, list: Step[], current: number) {
 	const max = reach(s);
@@ -541,6 +563,7 @@ function viewScene(s: Scene, n: number | null) {
 
 	const refreshNav = () => {
 		nav.replaceChildren();
+		const why = step.kind === 'entretien' ? 'Pour continuer, menez l’entretien jusqu’à l’une des fins.' : step.kind === 'epreuve' ? pourContinuer(step.epreuve!) : '';
 		if (current > 0) nav.append(link(`#/s/${s.id}/${current}`, '← Étape précédente', 'btn btn-quiet'));
 		const viewOnly = step.kind === 'scene' || step.kind === 'essentiel' || step.kind === 'mode' || (step.kind === 'epreuve' && doneOnView(step.epreuve!));
 		const done = viewOnly || stepDone(s, step);
@@ -551,10 +574,11 @@ function viewScene(s: Scene, n: number | null) {
 					href: `#/s/${s.id}/${current + 2}`,
 					class: `btn btn-primary ${done ? '' : 'is-disabled'}`,
 					'aria-disabled': done ? null : 'true',
+					'aria-describedby': done ? null : 'nav-why',
 					onclick: (ev: Event) => {
 						if (!done) {
 							ev.preventDefault();
-							announce(step.kind === 'entretien' ? 'Menez l’entretien jusqu’à l’une des fins pour continuer.' : 'Répondez pour continuer.');
+							announce(why);
 							return;
 						}
 						if (viewOnly) markViewed();
@@ -563,6 +587,7 @@ function viewScene(s: Scene, n: number | null) {
 				'Continuer →',
 			);
 			nav.append(next);
+			if (!done && why) nav.append(h('p', { class: 'hint nav-why', id: 'nav-why' }, why));
 		} else {
 			if (step.kind === 'fin' && !s.carnet) markViewed();
 			const following = data.scenes.find((x) => x.apres === s.id && x.type !== 'hors-piste');
@@ -629,16 +654,19 @@ function viewScene(s: Scene, n: number | null) {
 		s.theme ? h('div', { class: 'theme', html: s.theme }) : null,
 	);
 	let stepperEl = stepper(s, list, current);
+	const stepperBox = avecAide(stepperEl, 'etapes', false);
+	stepperBox.classList.add('stepper-box');
 	const updateStepper = () => {
 		const fresh = stepper(s, list, current);
 		stepperEl.replaceWith(fresh);
 		stepperEl = fresh;
 	};
 	const title = h('h2', { class: 'step-title', 'data-focus': true, html: step.kind === 'epreuve' && step.key === 'accroche' ? 'L’accroche' : step.label });
+	const aides = aideEtape(s, step);
 	const kind = step.kind === 'epreuve' ? (step.key === 'accroche' ? 'Avant toute lecture, sans note' : 'L’épreuve') : null;
 
 	refreshNav();
-	show(header, stepperEl, h('section', { class: `step step-${step.kind}` }, kind ? h('p', { class: 'step-kind' }, kind) : null, title, ...body), nav);
+	show(header, stepperBox, h('section', { class: `step step-${step.kind}` }, kind ? h('p', { class: 'step-kind' }, kind) : null, aides.length ? avecAide(title, aides) : title, ...body), nav);
 }
 
 /* ---------- Vue : le carnet ---------- */
@@ -646,11 +674,58 @@ function viewScene(s: Scene, n: number | null) {
 function viewCarnet() {
 	const scenes = data.scenes.filter((s) => s.carnet && (available(s) || store.get().carnet[s.id]));
 	show(
-		h('h1', { 'data-focus': true }, 'Le carnet d’enquête'),
+		avecAide(h('h1', { 'data-focus': true }, 'Le carnet d’enquête'), 'carnet'),
 		h('p', { class: 'lede' }, 'Une note par séquence : ce que la notion change pour votre enseignement. Le carnet reste dans ce navigateur ; téléchargez-le pour le garder.'),
 		h('div', { class: 'ctas' }, h('button', { type: 'button', class: 'btn btn-primary', onclick: exportCarnet }, 'Télécharger le carnet'), h('button', { type: 'button', class: 'btn btn-quiet', onclick: () => print() }, 'Imprimer')),
 		...scenes.map((s) => h('section', { class: 'carnet-entry' }, h('h2', {}, `${sceneLabel(s)} · ${s.titre}`), carnetField(s, true))),
 		scenes.length ? null : h('p', { class: 'hint' }, 'Les questions du carnet s’ouvrent avec les séquences.'),
+	);
+}
+
+/* ---------- Vue : l'aide ---------- */
+
+const allerA = (id: string) => (ev: Event) => {
+	ev.preventDefault();
+	const el = document.getElementById(id);
+	el?.scrollIntoView();
+	if (el) {
+		el.tabIndex = -1;
+		el.focus({ preventScroll: true });
+	}
+};
+
+function viewAide() {
+	show(
+		h('h1', { 'data-focus': true }, 'Aide'),
+		h('p', { class: 'lede' }, 'Comment se joue l’enquête, étape par étape. Dans le jeu, le bouton « ? » à côté d’un titre ouvre l’aide qui le concerne.'),
+		h(
+			'nav',
+			{ class: 'aide-sommaire', 'aria-label': 'Sommaire de l’aide' },
+			h(
+				'ul',
+				{},
+				PAGE_AIDE.map((r, i) => h('li', {}, h('a', { href: '#/aide', onclick: allerA(`aide-r${i}`) }, r.titre))),
+				h('li', {}, h('a', { href: '#/aide', onclick: allerA('aide-clavier') }, 'Au clavier')),
+			),
+		),
+		...PAGE_AIDE.map((r, i) =>
+			h(
+				'section',
+				{ class: 'aide-rubrique', 'aria-labelledby': `aide-r${i}` },
+				h('h2', { id: `aide-r${i}` }, r.titre),
+				r.ids.map((id) => h('div', { class: 'aide-item' }, h('h3', {}, AIDES[id].titre), aideTexte(id))),
+			),
+		),
+		h('section', { class: 'aide-rubrique', 'aria-labelledby': 'aide-clavier' }, h('h2', { id: 'aide-clavier' }, 'Au clavier'), h('ul', { class: 'plain-list' }, CLAVIER.map((t) => h('li', { html: t })))),
+		h(
+			'section',
+			{ class: 'aide-rubrique', 'aria-labelledby': 'aide-revoir' },
+			h('h2', { id: 'aide-revoir' }, 'Les aides au fil du jeu'),
+			h('p', {}, 'Chaque aide s’ouvre d’office la première fois, puis reste repliée. Pour les retrouver ouvertes à leur prochaine apparition :'),
+			h('button', { type: 'button', class: 'btn', onclick: () => (revoirAides(), announce('Les aides se rouvriront au fil du jeu.')) }, 'Rouvrir les aides'),
+			CONTACT_URL ? h('p', {}, 'Une question sur le jeu ou sur votre cours ? ', link(CONTACT_URL, 'Écrire au Pôle Accompagnement pédagogique', 'btn btn-small')) : null,
+		),
+		h('div', { class: 'ctas' }, link('#/', 'Retour au dossier', 'btn btn-primary')),
 	);
 }
 
@@ -711,6 +786,7 @@ function render() {
 	}
 	if (parts[0] === 'carnet') return viewCarnet();
 	if (parts[0] === 'bilan') return viewBilan();
+	if (parts[0] === 'aide') return viewAide();
 	viewDossier();
 }
 
@@ -727,6 +803,7 @@ function shell(encart: string | undefined) {
 				{ class: 'topnav', 'aria-label': 'Le jeu' },
 				h('a', { href: '#/', 'data-route': 'dossier' }, 'Le dossier ', h('span', { id: 'cartes-count', class: 'count', 'aria-label': 'cartes gagnées' })),
 				h('a', { href: '#/carnet', 'data-route': 'carnet' }, 'Le carnet'),
+				h('a', { href: '#/aide', 'data-route': 'aide' }, 'Aide'),
 				h('a', { href: siteUrl, class: 'site-link' }, 'Le site du projet'),
 			),
 		),

@@ -4,6 +4,18 @@
 
 ---
 
+## 3 décembre 2026 · Des visuels qui mettent la correction en forme
+
+Les corrections du jeu donnent maintenant à voir la structure de ce qu'elles disent, sans rien y ajouter : les textes restent ceux des séquences.
+
+- **La balance** (séquence 3) : les cinq usages placés sur une échelle logarithmique, chaque graduation multipliant par dix ; l'écart entre un spam filtré et une vidéo générée se lit d'un coup d'œil.
+- **La chaîne** (séquence 2) : la correction se range en cinq étages, de l'écran vers ce qui est dessous ; les autres classements se rangent par catégorie.
+- **La calibration** (séquence 6) : un tableau croise la certitude et la justesse de chaque réponse et désigne la case « certitude forte, réponse fausse ».
+- **L'entretien** (épilogue) : la copie n° 17, partie par partie, se dévoile à mesure que les angles sont explorés.
+- **Le dossier** : chaque séquence a son glyphe, repris sur le site ; le parcours se suit sur un fil, les hors-pistes en dérivation. La page « Jouer » présente le parcours en un coup d'œil, avec les épreuves de chaque séquence.
+
+Les visuels prévus par la conception (la copie, les six cartes, la fiche récapitulative) restent à produire.
+
 ## 2 décembre 2026 · Les objectifs en page d'accueil, des aides dans le jeu
 
 La page d'accueil présente désormais l'objectif général et les objectifs spécifiques du jeu, repris de la fiche de conception, et leur correspondance avec le référentiel de compétences en IA pour les enseignants de l'UNESCO. Un nouveau document, [Objectifs et compétences en IA](../conception/referentiel-ia.md), détaille cette lecture : sur quinze compétences, six travaillées, six en partie, trois hors du jeu. Le jeu forme à l'IA, pas par l'IA. Cette lecture reste à valider.

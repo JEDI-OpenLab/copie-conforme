@@ -7,6 +7,7 @@ import { connect, type Tracker } from './tracking';
 import { renderEpreuve, doneOnView, flipFaces, aideType, pourContinuer } from './epreuves';
 import { avecAide, aideTexte, revoirAides } from './aide';
 import { AIDES, PAGE_AIDE, CLAVIER, type AideId } from './aides';
+import { glyphe, copieDiagnostic } from './visuels';
 import { CONTACT_URL } from './config';
 import type { GameData, Scene, Epreuve, FinId } from './types';
 
@@ -137,7 +138,7 @@ function carteView(s: Scene, earned: boolean, big = false) {
 	if (!s.carte) return null;
 	const title = `${sceneLabel(s)} · ${s.titre}`;
 	if (!earned) {
-		return h('div', { class: 'carte carte-vide' }, h('span', { class: 'carte-num' }, title), h('span', {}, 'Carte à gagner'));
+		return h('div', { class: 'carte carte-vide' }, glyphe(s.id, 'glyphe carte-glyphe'), h('span', { class: 'carte-num' }, title), h('span', {}, 'Carte à gagner'));
 	}
 	return h(
 		'button',
@@ -155,6 +156,7 @@ function carteView(s: Scene, earned: boolean, big = false) {
 		h(
 			'span',
 			{ class: 'face recto' },
+			glyphe(s.id, 'glyphe carte-glyphe'),
 			h('span', { class: 'carte-num' }, title),
 			h('strong', { class: 'carte-titre' }, s.titre),
 			h('span', { class: 'carte-idee', html: s.carte.recto }),
@@ -237,9 +239,9 @@ function statusOf(s: Scene): { label: string; cls: string } {
 function sceneRow(s: Scene) {
 	const st = statusOf(s);
 	const body = [
-		h('span', { class: 'row-num' }, sceneLabel(s)),
+		h('span', { class: 'row-num' }, glyphe(s.id, 'glyphe row-glyphe'), sceneLabel(s)),
 		h('span', { class: 'row-title' }, s.titre),
-		h('span', { class: 'row-meta' }, s.duree),
+		h('span', { class: 'row-meta' }, s.type === 'hors-piste' && s.apres && st.cls !== 'locked' ? `${s.duree} · après ${sceneLabel(byId(s.apres))}` : s.duree),
 		h('span', { class: `status status-${st.cls}` }, st.label),
 	];
 	return h('li', { class: `parcours-row ${st.cls}` }, st.cls === 'locked' ? h('div', { class: 'row-inner', 'aria-disabled': 'true' }, body) : h('a', { class: 'row-inner', href: `#/s/${s.id}` }, body));
@@ -274,9 +276,9 @@ function viewDossier() {
 			'section',
 			{ 'aria-labelledby': 'h-parcours' },
 			avecAide(h('h2', { id: 'h-parcours' }, 'Le parcours'), 'parcours'),
-			h('ol', { class: 'parcours' }, mainPath().map(sceneRow)),
+			h('ol', { class: 'parcours rail' }, mainPath().map(sceneRow)),
 			h('h3', { class: 'sub' }, 'Facultatif'),
-			h('ul', { class: 'parcours' }, horsPistes().map(sceneRow)),
+			h('ul', { class: 'parcours branches' }, horsPistes().map(sceneRow)),
 		),
 		h(
 			'section',
@@ -521,6 +523,8 @@ function entretienStep(s: Scene, onChange: () => void) {
 
 		const fins = store.get().fins;
 		const kids: Node[] = [log.length ? transcript : h('p', { class: 'hint' }, 'Dix minutes pour présenter le rapport. Vous menez l’entretien ; il se rejoue autant que vous voulez.')];
+		// Dès que l'entretien porte sur le rapport, la copie se découvre partie par partie.
+		if (node === 'apres-c' || node === 'n2' || (node === 'fin' && fin !== 'proces')) kids.push(copieDiagnostic(ent.angles, angle));
 		if (prompt) kids.push(prompt);
 		kids.push(actions);
 		if (fins.length) kids.push(h('p', { class: 'hint' }, `Fins déjà atteintes : ${fins.map((f) => plain(ent.fins[f].titre)).join(', ')}.`));
@@ -649,7 +653,7 @@ function viewScene(s: Scene, n: number | null) {
 	const header = h(
 		'header',
 		{ class: 'scene-head' },
-		h('p', { class: 'eyebrow' }, `${sceneLabel(s)}${s.duree ? ` · ${s.duree}` : ''}`),
+		h('p', { class: 'eyebrow' }, glyphe(s.id, 'glyphe eyebrow-glyphe'), `${sceneLabel(s)}${s.duree ? ` · ${s.duree}` : ''}`),
 		h('h1', {}, s.titre),
 		s.theme ? h('div', { class: 'theme', html: s.theme }) : null,
 	);
@@ -750,13 +754,21 @@ function viewBilan() {
 				h(
 					'li',
 					{ class: complete(s) ? 'earned' : 'missing' },
+					glyphe(s.id, 'glyphe carte-glyphe'),
 					h('span', { class: 'carte-num' }, `${sceneLabel(s)} · ${s.titre}`),
 					complete(s) && s.carte ? [h('strong', { html: s.carte.recto }), h('span', { class: 'carte-copie', html: s.carte.verso })] : h('span', {}, 'Carte à gagner'),
 				),
 			),
 		),
 		ent && st.fins.length
-			? h('section', {}, h('h2', {}, 'L’entretien'), h('p', {}, 'Fins atteintes : ', st.fins.map((f) => plain(ent.fins[f].titre)).join(', '), '.'), h('div', { class: 'fin-question', html: ent.question }))
+			? h(
+					'section',
+					{},
+					h('h2', {}, 'L’entretien'),
+					h('p', {}, 'Fins atteintes : ', st.fins.map((f) => plain(ent.fins[f].titre)).join(', '), '.'),
+					st.fins.includes('complete') ? copieDiagnostic(ent.angles, ent.angles.length) : null,
+					h('div', { class: 'fin-question', html: ent.question }),
+				)
 			: null,
 		epilogue && st.carnet[epilogue.id]?.trim()
 			? h('section', {}, h('h2', {}, 'Ma modification de consigne'), h('blockquote', { class: 'note-carnet' }, h('p', {}, st.carnet[epilogue.id])))

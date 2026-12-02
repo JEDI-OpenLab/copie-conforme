@@ -6,6 +6,7 @@
 import { h, unwrap, plain, shuffle, announce } from './dom';
 import type { Epreuve } from './types';
 import type { AideId } from './aides';
+import { echelle, planche, calibration, frise as friseVisuel } from './visuels';
 
 export type Ctx = {
 	key: string;
@@ -219,11 +220,9 @@ function classement(e: Extract<Epreuve, { type: 'appariement' | 'categories' }>,
 							? h('p', { class: 'verdict' }, 'Juste : ', h('span', { html: it.answerHtml }))
 							: h(
 									'p',
-									{ class: 'verdict' },
-									'Votre réponse : ',
-									h('span', {}, e.options[p] ?? '?'),
-									'. La bonne : ',
-									h('strong', { html: it.answerHtml }),
+									{ class: 'verdict verdict-2' },
+									h('span', {}, 'Votre réponse : ', e.options[p] ?? '?', /[?!.…]$/.test(e.options[p] ?? '') ? null : h('span', { class: 'sr-only' }, '.')),
+									h('span', {}, 'La bonne : ', h('strong', { html: it.answerHtml })),
 								),
 						it.feedback ? h('p', { class: 'item-feedback', html: it.feedback }) : null,
 					),
@@ -231,7 +230,7 @@ function classement(e: Extract<Epreuve, { type: 'appariement' | 'categories' }>,
 			});
 			return [
 				consigne(e),
-				h('ul', { class: 'results' }, rows),
+				e.type === 'categories' ? planche(ctx.key, e.options, e.items, a.picks) : h('ul', { class: 'results tiles' }, rows),
 				feedbackBlock([scoreLine(raw, e.items.length)], e),
 				button('Recommencer', () => {
 					picks = e.items.map(() => null);
@@ -318,14 +317,7 @@ function ordre(e: Extract<Epreuve, { type: 'ordre' | 'frise-ordre' }>, ctx: Ctx)
 	let current: number[] = shuffle(labels, ctx.key);
 	let phase: 'frise' | 'ordre' = frise ? 'frise' : 'ordre';
 
-	const timeline = () =>
-		h(
-			'ol',
-			{ class: 'timeline' },
-			(e as Extract<Epreuve, { type: 'frise-ordre' }>).items.map((it) =>
-				h('li', {}, h('span', { class: 'date', html: it.date }), h('span', { html: it.html })),
-			),
-		);
+	const timeline = () => friseVisuel((e as Extract<Epreuve, { type: 'frise-ordre' }>).items);
 
 	return mount(e, ctx, (redraw) => {
 		const a = ctx.answer;
@@ -344,7 +336,8 @@ function ordre(e: Extract<Epreuve, { type: 'ordre' | 'frise-ordre' }>, ctx: Ctx)
 			});
 			const solution =
 				e.type === 'ordre'
-					? h(
+					? echelle(e.head[1] ?? '', e.items) ??
+						h(
 							'table',
 							{ class: 'solution' },
 							h('thead', {}, h('tr', {}, e.head.map((c) => h('th', { scope: 'col', html: c })))),
@@ -533,7 +526,8 @@ function certitude(e: Extract<Epreuve, { type: 'certitude' }>, ctx: Ctx) {
 			});
 			return [
 				consigne(e),
-				h('ul', { class: 'results' }, rows),
+				calibration(CERTITUDES, GAIN, PERTE, e.items, a.picks, /apprend le plus/.test(plain(e.feedback)) ? 'C’est là que l’on apprend le plus.' : undefined),
+				h('ol', { class: 'results numbered' }, rows),
 				feedbackBlock(
 					[
 						scoreLine(justes, e.items.length),

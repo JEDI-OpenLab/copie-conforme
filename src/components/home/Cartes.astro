@@ -3,7 +3,12 @@
 // question du billet et l'épreuve, au verso la carte gagnée pour le dossier
 // (idée-force et ce que la copie sait désormais). Textes repris du scénario
 // détaillé (§ 7.1) et du macro-scénario (§ 2.3).
+import { glypheSvg } from '../../game/glyphes';
+
 const billet = (id: number) => `https://jediopenlab.hypotheses.org/${id}`;
+
+// Le glyphe de chaque séquence, le même que dans le jeu.
+const SCENES = ['grille', 'chaine', 'poids', 'matiere', 'motif', 'effort'];
 
 const sequences = [
 	{
@@ -70,6 +75,7 @@ const sequences = [
 				<div class="carte">
 					<button type="button" class="flip" aria-pressed="false" aria-label={`Séquence ${s.n}, ${s.titre} : retourner la carte`}>
 						<span class="face recto">
+							<span class="glyphe-box" aria-hidden="true" set:html={glypheSvg(SCENES[s.n - 1])} />
 							<span class="num">Séquence {s.n}</span>
 							<strong class="titre">{s.titre}</strong>
 							<span class="question">{s.question}</span>
@@ -158,6 +164,7 @@ const sequences = [
 		line-height: 1.45;
 	}
 	.recto {
+		position: relative;
 		background: var(--sl-color-bg-nav);
 		border: 1px solid var(--sl-color-gray-5);
 		border-top: 4px solid var(--sl-color-accent);
@@ -172,6 +179,21 @@ const sequences = [
 		color: var(--ink);
 		border: 1px solid var(--paper-edge);
 		font-family: Georgia, 'Times New Roman', serif;
+	}
+	.glyphe-box {
+		position: absolute;
+		top: 1.15rem;
+		right: 1.2rem;
+		display: flex;
+		color: var(--sl-color-accent);
+		opacity: 0.8;
+	}
+	.glyphe-box :global(svg) {
+		width: 1.9rem;
+		height: 1.9rem;
+	}
+	.recto .num {
+		padding-right: 2.5rem;
 	}
 	.num {
 		font-size: var(--sl-text-xs);

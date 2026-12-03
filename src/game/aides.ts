@@ -11,7 +11,6 @@ export const AIDES = {
 		titre: 'Le parcours',
 		texte: [
 			'Un prologue, six séquences d’environ 10 minutes, puis l’épilogue. Les séquences s’ouvrent l’une après l’autre : chacune se débloque quand la précédente est terminée.',
-			'Les deux hors-pistes sont facultatifs. Chacun s’ouvre à la fin d’une séquence et peut se jouer quand vous voulez.',
 			'Vous pouvez vous arrêter à tout moment : le jeu garde votre place. Le bouton du haut vous ramène à l’étape où vous en étiez.',
 		],
 	},
@@ -25,7 +24,6 @@ export const AIDES = {
 	badges: {
 		titre: 'Les badges',
 		texte: [
-			'Le badge « Hors-piste » récompense l’un des deux hors-pistes terminé.',
 			'Le badge « Copie conforme ? » boucle le dossier : les six cartes, et l’entretien de l’épilogue mené jusqu’à l’une de ses trois fins.',
 		],
 	},

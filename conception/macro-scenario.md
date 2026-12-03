@@ -16,7 +16,7 @@
 | But narratif | Comprendre d'où vient la copie n° 17, trop parfaite, qui raconte elle-même son enquête : elle connaît son texte mais ignore d'où elle vient |
 | Fin optimale | Fin complète : l'entretien explore les trois angles (les parties construites, la partie produite, les références non vérifiées) et montre que la même copie contient les trois. Vous repartez avec une consigne revue. |
 | Fins alternatives | Fin partielle : l'entretien se conclut sur un ou deux angles seulement. Fin du procès : l'entretien reste sur l'accusation. Chaque fin renvoie à la consigne, jamais à une sanction, et l'entretien se rejoue. |
-| Durée | Un prologue (environ 2 min), six séquences d'environ 10 minutes, un épilogue (environ 5 min) ; deux hors-pistes facultatifs. On annonce la structure et la durée d'une séquence, pas de durée totale |
+| Durée | Un prologue (environ 2 min), six séquences d'environ 10 minutes, un épilogue (environ 5 min). On annonce la structure et la durée d'une séquence, pas de durée totale |
 
 ---
 
@@ -40,7 +40,6 @@ Le jeu fonctionne quand réussir le jeu suppose de mobiliser l'apprentissage vis
 | OL3 | Conduire l'entretien avec la personne qui a rendu la copie jusqu'à la fin complète | Choix à conséquences (scénario à embranchements) | La fin complète ; l'entretien se rejoue |
 | OL4 | Réussir l'épreuve de chaque séquence | Appariement, tri, estimation, glisser-déposer | La carte de la séquence et son badge |
 | OL5 | Viser juste sur sa propre certitude | Pari sur le degré de certitude (séquence 6) | Un score de calibration |
-| OL6 | Explorer les zones facultatives | Quêtes secondaires (hors-pistes) | Le badge « Hors-piste » |
 | OL7 | Découvrir où se situent ses collègues | Sondages dont la réponse collective n'apparaît qu'après avoir répondu | La répartition anonyme des réponses |
 
 ### 2.2 Les objectifs pédagogiques
@@ -56,8 +55,6 @@ Formulés en détail dans la fiche de conception (§ 3.2), avec leurs conditions
 | OP5 | Argumenter sur la portée et les limites de la grille du capitalocène | Évaluer |
 | OP6 | Différencier performance et apprentissage, et identifier dans une de ses évaluations l'effort que l'IA rend facultatif | Analyser |
 | OP7 | Proposer une modification d'une consigne ou d'une évaluation qui protège l'un des quatre efforts | Créer |
-| OP-A | Expliquer la notion d'inégalité modale (hors-piste A) | Comprendre |
-| OP-B | Expliquer les choix de conception d'un assistant documentaire sobre (hors-piste B) | Comprendre |
 
 ### 2.3 L'articulation, séquence par séquence
 
@@ -73,7 +70,6 @@ Pour chaque séquence : ce que le joueur cherche (ludique), ce qu'il fait, et c
 | Séquence 5 · Le Motif | OL4, OL7 | Trier « exploité ou approprié » ; relier constats et « choses bon marché » ; voter pour l'objection la plus forte | Tri ; appariement ; vote | OP5 | Correction ; répartition des votes | Score ; vote ; forum facultatif |
 | Séquence 6 · L'Effort | OL4, OL5 | Parier sur sa certitude ; ranger huit gestes sous les quatre efforts | Quiz à degré de certitude ; glisser-déposer | OP6 | Score de calibration ; correction | Score ; note du carnet |
 | Épilogue · L'entretien | OL1, OL2, OL3 | Conduire l'entretien avec la personne qui a rendu la copie | Scénario à embranchements | OP7 | Conséquence narrative, puis question sur sa propre consigne | Fin atteinte ; proposition au carnet |
-| Hors-pistes A et B | OL6 | Trier les ressources des étudiants A et B ; décider si l'assistant répond ou se tait | Tri ; choix simple | OP-A, OP-B | Correction expliquée | Score |
 
 ### 2.4 Éléments ludiques et équivalents pédagogiques
 
@@ -85,7 +81,6 @@ Pour chaque séquence : ce que le joueur cherche (ludique), ce qu'il fait, et c
 | Inventaire | Les six cartes du dossier | L'idée-force à retenir de chaque billet |
 | Journal de bord | Le carnet d'enquête | Un journal réflexif sur sa propre pratique |
 | Énigme | La référence fantôme | L'hallucination et la vérification externe |
-| Quêtes secondaires | Les hors-pistes A et B | Des approfondissements facultatifs |
 | Récompenses | Les badges | La reconnaissance de la progression, exportable |
 | Carte | Le schéma du parcours | La visibilité de l'itinéraire d'apprentissage |
 | Épreuves | Quiz, tris, estimations | L'évaluation formative avec feedback |
@@ -109,7 +104,7 @@ Pour chaque séquence : ce que le joueur cherche (ludique), ce qu'il fait, et c
 | --- | --- |
 | Type de serious game | Jeu d'enquête à trame narrative en autoformation : une suite de micro-situations, des épreuves courtes avec feedback, une collection, une fin à embranchements |
 | Fil rouge | Une réponse d'IA arrive dans une copie ; on remonte d'où elle vient |
-| Principe de déroulement | Progression linéaire par déverrouillage, dans l'ordre des billets. Chaque séquence est une micro-situation : situation initiale, élément perturbateur, développement, résolution, dénouement. Les embranchements sont réservés à l'épilogue et aux hors-pistes. |
+| Principe de déroulement | Progression linéaire par déverrouillage, dans l'ordre des billets. Chaque séquence est une micro-situation : situation initiale, élément perturbateur, développement, résolution, dénouement. Les embranchements sont réservés à l'épilogue. |
 | Solution technique | Jeu web (navigateur) ; paquet SCORM pour Moodle 4.5. Mise en œuvre Moodle : sections, achèvement et restrictions d'accès, H5P (dont Branching Scenario pour l'entretien), quiz, badges, wiki individuel |
 | Peut-on revenir en arrière ? | Oui : séquences terminées, billets et glossaire restent ouverts |
 | Que gagne-t-on ? | Une carte et un badge par séquence ; le dossier bouclé et le badge final |
@@ -164,16 +159,14 @@ Le dossier est bouclé. Le prologue revient : votre premier réflexe, relu à l
 | 5 | Séquence 5 · Le Motif | L'IA, dernier avatar du capitalocène ? | Relier les indices | OL4, OL7 | OP5 | 10 min | Séquence 4 |
 | 6 | Séquence 6 · L'Effort | Que devient l'apprendre quand la machine sait répondre ? | Retournement | OL4, OL5 | OP6 | 10 min | Séquence 5 |
 | 7 | Épilogue · L'entretien | Prolonge le billet 6 | Résolution et dénouement | OL1, OL2, OL3 | OP7 | 5 min | Séquence 6 |
-| A | Hors-piste A | Le présentiel deviendra-t-il un privilège ? | Quête secondaire | OL6 | OP-A | 5 min environ, à confirmer | Séquence 3 |
-| B | Hors-piste B | Itinéraire d'une IA pédagogique souveraine | Quête secondaire | OL6 | OP-B | 5 min environ, à confirmer | Séquence 2 |
 
 ### Carte du parcours
 
 ```text
 Prologue : la copie n° 17
   -> Séquence 1 · La Grille
-  -> Séquence 2 · La Chaîne ........ -> Hors-piste B (facultatif)
-  -> Séquence 3 · Le Poids ......... -> Hors-piste A (facultatif)
+  -> Séquence 2 · La Chaîne
+  -> Séquence 3 · Le Poids
   -> Séquence 4 · La Matière
   -> Séquence 5 · Le Motif
   -> Séquence 6 · L'Effort (retournement)

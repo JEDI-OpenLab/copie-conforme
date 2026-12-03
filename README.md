@@ -22,7 +22,7 @@ Le dossier se referme sur la seule question qui reste : qu'est-ce qui, dans ma 
 | --- | --- |
 | Public | Enseignants et enseignants-chercheurs |
 | Modalité | Autoformation individuelle, à distance, asynchrone |
-| Durée | Un prologue, six séquences d'environ 10 minutes, un épilogue ; deux hors-pistes facultatifs. À son rythme : d'une traite, ou une séquence par semaine |
+| Durée | Un prologue, six séquences d'environ 10 minutes, un épilogue. À son rythme : d'une traite, ou une séquence par semaine |
 | Plateforme | Jeu web (navigateur), puis paquet SCORM pour Moodle 4.5. Mise en œuvre Moodle : activités natives, H5P, badges |
 | Contenu | Une série de billets publiés sur le carnet [JEDI-OpenLab](https://jediopenlab.hypotheses.org/) (Hypothèses), une séquence par billet |
 | Méthode | ADDIE pour l'ingénierie, D.I.C.E. pour la conception du jeu |
@@ -88,8 +88,6 @@ Le contenu des séquences provient exclusivement des billets publiés du carnet 
 - [Avec quoi l'IA est-elle entraînée ?](https://jediopenlab.hypotheses.org/411)
 - [L'IA, dernier avatar du capitalocène ?](https://jediopenlab.hypotheses.org/421)
 - [Que devient l'apprendre quand la machine sait répondre ?](https://jediopenlab.hypotheses.org/438)
-- [Le présentiel deviendra-t-il un privilège ?](https://jediopenlab.hypotheses.org/379)
-- [Itinéraire d'une IA pédagogique souveraine](https://jediopenlab.hypotheses.org/209)
 
 La méthode s'appuie sur le dépôt `game-design-pedagogique` de JEDI-OpenLab.
 

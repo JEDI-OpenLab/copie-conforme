@@ -37,7 +37,7 @@ Le jeu ne couvre pas tout le référentiel, et ce n'est pas son but : une autof
 | Éthique de l'IA | 2.2 Usage sûr et responsable | Approfondir | Travaillée | OP2, OP4 | Un outil réel passé au test de souveraineté (séquence 2) ; les quatre questions de la provenance appliquées à une sortie d'IA, et ce qu'un étudiant peut confier à un outil (séquence 4) |
 | Éthique de l'IA | 2.3 Cocréation de règles éthiques | Créer | En partie | OP1, OP5 | Une règle de syllabus réécrite pour son propre cours (séquence 1) ; dans la mise en œuvre Moodle, un débat facultatif (séquence 5). Pas de cocréation de normes |
 | Fondements et applications de l'IA | 3.1 Techniques fondamentales et applications de base de l'IA | Acquérir | Travaillée | OP2, OP3, OP4 | Ce qui produit une réponse d'IA : interface, modèle, cloud, puces, travail humain et matières (séquence 2) ; les ordres de grandeur énergétiques (séquence 3) ; les intrants d'un modèle (séquence 4). Le jeu ne fait pas manipuler d'outils |
-| Fondements et applications de l'IA | 3.2 Compétences pour la mise en œuvre | Approfondir | En partie | OP3, OP-B | Choisir le format le plus sobre qui remplit la fonction visée (séquence 3) ; les choix de conception d'un assistant documentaire sobre (hors-piste B). Le jeu n'est pas un tutoriel d'outils |
+| Fondements et applications de l'IA | 3.2 Compétences pour la mise en œuvre | Approfondir | En partie | OP3 | Choisir le format le plus sobre qui remplit la fonction visée (séquence 3). Le jeu n'est pas un tutoriel d'outils |
 | Fondements et applications de l'IA | 3.3 Création avec l'IA | Créer | Hors du jeu | | Aucun outil n'est personnalisé ni construit |
 | Pédagogie de l'IA | 4.1 Enseignement assisté par l'IA | Acquérir | En partie | OP1, OP3, OP6 | Juger ce qu'un usage engage dans un cours, risques compris (séquences 1, 3 et 6) ; le jeu ne montre pas comment tirer parti des outils pour préparer ou donner un cours |
 | Pédagogie de l'IA | 4.2 Intégration de l'IA à la pédagogie | Approfondir | Travaillée | OP6, OP7 | Identifier dans l'une de ses évaluations l'effort que l'IA rend facultatif (séquence 6), puis revoir une consigne pour le protéger (épilogue) ; chaque séquence se termine sur son propre cours (carnet « Et dans mon cours ? ») |
@@ -52,7 +52,7 @@ En résumé : six compétences travaillées, six en partie, trois hors du jeu. 
 
 ## 3. Les objectifs du jeu
 
-L'objectif général, les objectifs spécifiques OP1 à OP7, OP-A et OP-B, et l'objectif transversal sont définis dans la [fiche de conception](fiche-de-conception.md#3-les-objectifs-pédagogiques), avec leur niveau de Bloom, leurs conditions, leur critère de réussite et leur trace. Les deux hors-pistes (OP-A, OP-B) sont facultatifs ; OP-A n'a pas de correspondance dans le référentiel de l'UNESCO.
+L'objectif général, les objectifs spécifiques OP1 à OP7 et l'objectif transversal sont définis dans la [fiche de conception](fiche-de-conception.md#3-les-objectifs-pédagogiques), avec leur niveau de Bloom, leurs conditions, leur critère de réussite et leur trace.
 
 ---
 

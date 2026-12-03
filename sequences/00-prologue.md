@@ -42,7 +42,7 @@ Que faites-vous en premier ?
 
 <!-- Version web (décision du 2 décembre 2026) : les deux dernières puces sont adaptées, à valider. Version Moodle : « un carnet d'enquête personnel (wiki) pour noter, à chaque séquence, ce qui change pour son cours » ; « une mention sur les données : sondages anonymes, résultats agrégés utilisés par le Pôle Accompagnement pédagogique pour ajuster son offre ; le carnet est visible des gestionnaires du cours ». -->
 
-- six séquences d'environ 10 minutes, deux hors-pistes facultatifs, un épilogue d'environ 5 minutes ;
+- six séquences d'environ 10 minutes, un épilogue d'environ 5 minutes ;
 - deux rythmes : d'une traite, ou en feuilleton (une séquence par semaine) ;
 - trois niveaux de lecture : la carte (3 minutes), la séquence (10 minutes), le billet (45 minutes) ;
 - un avertissement de fraîcheur : les billets décrivent un état daté, entre mai et septembre 2026 ;

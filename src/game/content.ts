@@ -291,7 +291,7 @@ function scene(file: string): Scene {
 
 export function loadGame(): GameData {
 	const files = readdirSync(DIR)
-		.filter((f) => /^[0-9AB].*\.md$/.test(f))
+		.filter((f) => /^[0-9].*\.md$/.test(f))
 		.sort();
 	const scenes = files.map(scene);
 	const ids = new Set(scenes.map((s) => s.id));

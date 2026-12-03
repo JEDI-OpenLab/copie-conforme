@@ -44,13 +44,7 @@ const entretien =
 	path('M4 4.5h9a2 2 0 0 1 2 2v4.5a2 2 0 0 1-2 2H8.5L5.5 15.5v-2.5H4a2 2 0 0 1-2-2V6.5a2 2 0 0 1 2-2z') +
 	path('M17.5 9H20a2 2 0 0 1 2 2v4.5a2 2 0 0 1-2 2h-1.5V20l-3-2.5H12a2 2 0 0 1-2-2V15');
 
-// Deux étudiants, A et B
-const presentiel = circle(8, 8.5, 2.5) + circle(16, 8.5, 2.5) + path('M3.5 19a4.5 4.5 0 0 1 9 0M11.5 19a4.5 4.5 0 0 1 9 0');
 
-// Un corpus restreint, et rien au-dehors
-const souveraine =
-	circle(12, 12, 9.5, ' stroke-dasharray="2 2.6"') +
-	path('M7 8.5c1.7-.6 3.3-.6 5 .4 1.7-1 3.3-1 5-.4v7c-1.7-.6-3.3-.6-5 .4-1.7-1-3.3-1-5-.4zM12 8.9v7.4');
 
 export const GLYPHES: Record<string, string> = {
 	prologue: copie,
@@ -61,8 +55,6 @@ export const GLYPHES: Record<string, string> = {
 	motif,
 	effort,
 	epilogue: entretien,
-	'hors-piste-a': presentiel,
-	'hors-piste-b': souveraine,
 };
 
 /** Le glyphe d'une scène, en SVG décoratif (masqué aux lecteurs d'écran). */

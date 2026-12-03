@@ -52,8 +52,6 @@ const reach = (s: Scene) => {
 
 const sequences = () => data.scenes.filter((s) => s.type === 'sequence');
 const mainPath = () => data.scenes.filter((s) => s.type !== 'hors-piste');
-const horsPistes = () => data.scenes.filter((s) => s.type === 'hors-piste');
-const badgeHorsPiste = () => horsPistes().some(complete);
 const badgeFinal = () => sequences().every(complete) && store.get().fins.length > 0;
 
 function sceneLabel(s: Scene) {
@@ -277,8 +275,6 @@ function viewDossier() {
 			{ 'aria-labelledby': 'h-parcours' },
 			avecAide(h('h2', { id: 'h-parcours' }, 'Le parcours'), 'parcours'),
 			h('ol', { class: 'parcours rail' }, mainPath().map(sceneRow)),
-			h('h3', { class: 'sub' }, 'Facultatif'),
-			h('ul', { class: 'parcours branches' }, horsPistes().map(sceneRow)),
 		),
 		h(
 			'section',
@@ -294,7 +290,6 @@ function viewDossier() {
 			h(
 				'ul',
 				{ class: 'badges' },
-				h('li', { class: badgeHorsPiste() ? 'earned' : '' }, h('strong', {}, 'Hors-piste'), h('span', {}, badgeHorsPiste() ? 'Obtenu' : 'L’un des deux hors-pistes terminé')),
 				h('li', { class: badgeFinal() ? 'earned' : '' }, h('strong', {}, 'Copie conforme ?'), h('span', {}, badgeFinal() ? 'Obtenu' : 'Les six cartes et l’entretien mené jusqu’à l’une des fins')),
 			),
 		),

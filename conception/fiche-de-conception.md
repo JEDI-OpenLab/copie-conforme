@@ -8,7 +8,7 @@
 | Conception            | Jean Debaecker, ingénieur pédagogique, Centrale Lille                                  |
 | Public                | Enseignants et enseignants-chercheurs de Centrale Lille                                |
 | Modalité              | Autoformation individuelle, à distance, asynchrone                                     |
-| Durée                 | Un prologue, six séquences d'environ 10 minutes, un épilogue, plus deux hors-pistes facultatifs |
+| Durée                 | Un prologue, six séquences d'environ 10 minutes, un épilogue |
 | Support               | Jeu web, puis Moodle de Centrale Lille (paquet SCORM 4.5) : mise en œuvre en activités natives, H5P, badges                              |
 | Matière première      | Huit billets publiés du carnet JEDI-OpenLab (Hypothèses), texte sous licence CC BY 4.0 |
 | Méthode de conception | ADDIE pour le cadre d'ingénierie, D.I.C.E. pour la conception du jeu                   |
@@ -66,7 +66,7 @@ Référentiel retenu : *Repères pour l'exercice du métier d'enseignant-cherch
 
 | Compétence du référentiel | Descripteur mobilisé (extrait) | Où le jeu la travaille |
 | --- | --- | --- |
-| Concevoir des enseignements qui favorisent l'apprentissage de chacun | Prendre en compte dans son enseignement une pluralité d'approches et d'outils pédagogiques, et les espaces physiques et virtuels d'apprentissage | Séquences 1 à 4 : comprendre ce qu'un outil d'IA engage avant de l'intégrer ; hors-piste B |
+| Concevoir des enseignements qui favorisent l'apprentissage de chacun | Prendre en compte dans son enseignement une pluralité d'approches et d'outils pédagogiques, et les espaces physiques et virtuels d'apprentissage | Séquences 1 à 4 : comprendre ce qu'un outil d'IA engage avant de l'intégrer |
 | | Imaginer et planifier les activités et séquences d'apprentissage en respectant la cohérence entre objectifs, méthodes pédagogiques et évaluations | Séquence 6 et épilogue : repérer l'effort que l'IA rend facultatif et revoir une consigne |
 | Évaluer les acquis d'apprentissage | Diversifier les méthodes d'évaluation et privilégier des évaluations formatives régulières ; prendre en compte les limites et biais possibles des méthodes d'évaluation | Séquence 6 (performance et apprentissage, fiabilité des détecteurs) ; épilogue (oral bref) |
 | Encadrer les activités d'apprentissage | Accompagner les apprentissages et permettre un positionnement régulier par rapport aux attendus | Séquence 1 (une règle d'usage explicite) ; séquence 4 (ce qu'un étudiant peut confier à un outil) |
@@ -99,8 +99,6 @@ Niveaux de Bloom visés : Analyser et Évaluer, avec une ouverture vers Créer 
 | OP5  | Argumenter sur la portée et les limites de la grille du capitalocène pour relier les constats des séquences 2 à 4                                                                                                                         | Évaluer         | Séquence 5                   | Tri « exploité ou approprié » ; appariement ; choix d'une objection | Au moins 4 tris corrects sur 5 ; une objection retenue                                 | Quiz ; vote ; forum facultatif |
 | OP6  | Différencier performance et apprentissage, et identifier dans l'une de ses évaluations l'effort (formulation, vérification, appropriation, réflexivité) que l'IA rend facultatif                                                       | Analyser        | Séquence 6                   | Quiz à degré de certitude ; rangement de huit gestes                | Au moins 6 gestes sur 8 sous le bon effort ; un effort facultatif nommé pour son cours | Quiz CBM ; H5P ; carnet        |
 | OP7  | Proposer une modification d'une consigne ou d'une évaluation de son cours qui protège l'un des quatre efforts                                                                                                                          | Créer           | Épilogue                  | Scénario de l'entretien ; notes du carnet                           | Une modification écrite, rattachée à un effort nommé                                   | Carnet ; rendez-vous éventuel  |
-| OP-A | Expliquer la notion d'inégalité modale et ce que son cours perdrait en basculant à distance                                                                                                                                            | Comprendre      | Hors-piste A (facultatif) | Tri « étudiant A, étudiant B »                                      | Tri correct ; une perte nommée                                                         | H5P ; carnet                   |
-| OP-B | Expliquer les choix de conception qui rendent un assistant documentaire sobre : corpus restreint, refus hors corpus                                                                                                                    | Comprendre      | Hors-piste B (facultatif) | Série « répondre ou expliquer son silence »                         | Au moins 3 bonnes décisions sur 4                                                      | H5P                            |
 
 Objectif transversal, du domaine des attitudes : **s'engager dans une posture réflexive** sur ses pratiques, observable par la régularité des notes du carnet d'enquête.
 
@@ -144,7 +142,7 @@ La motivation est travaillée à partir des quatre facteurs de la fiche « La m
 
 - **sentiment de compétence** : défis courts, consignes claires, feedback à chaque étape ;
 - **perception de la valeur** : chaque séquence se termine sur son propre cours, avec une aide concrète proposée ;
-- **sentiment de contrôle** : rythme au choix, trois niveaux de lecture, hors-pistes facultatifs ;
+- **sentiment de contrôle** : rythme au choix, trois niveaux de lecture ;
 - **sentiment de plaisir** : un récit d'enquête, une collection de cartes, un retournement final.
 
 ---
@@ -195,7 +193,7 @@ Selon le modèle G/P/S de Djaouti, Alvarez et Jessel : *Gameplay*, jeu à objec
 | Wiki individuel | Carnet d'enquête : une note « Et dans mon cours ? » par séquence | Natif ; visible des gestionnaires, à annoncer |
 | Feedback | Questionnaire final ; formulaire de demande d'accompagnement | Natif |
 | Forum | Débat facultatif de la séquence 5 ; défi de la semaine | Natif |
-| Badges | Une carte par séquence, un badge « Hors-piste », un badge final | Natif, à activer |
+| Badges | Une carte par séquence, un badge final | Natif, à activer |
 | H5P (mise en œuvre Moodle) | Course Presentation, Drag and Drop, Sort the Paragraphs, Single Choice Set, Timeline, Dialog Cards, Image Hotspots, Branching Scenario | Types activés à vérifier |
 | Médias | Audio de 2 à 3 minutes par séquence ; cartes illustrées ; fiche récapitulative PDF | À produire |
 | Ressources humaines | Conception et voix ; service pour les rendez-vous et ateliers ; trois à cinq collègues testeurs | |
@@ -234,5 +232,3 @@ Selon le modèle G/P/S de Djaouti, Alvarez et Jessel : *Gameplay*, jeu à objec
 | [Avec quoi l'IA est-elle entraînée ?](https://jediopenlab.hypotheses.org/411) | 20 août 2026 | Séquence 4 |
 | [L'IA, dernier avatar du capitalocène ?](https://jediopenlab.hypotheses.org/421) | 24 août 2026 | Séquence 5 |
 | [Que devient l'apprendre quand la machine sait répondre ?](https://jediopenlab.hypotheses.org/438) | 1er septembre 2026 | Séquence 6 et épilogue |
-| [Le présentiel deviendra-t-il un privilège ?](https://jediopenlab.hypotheses.org/379) | 18 août 2026 | Hors-piste A |
-| [Itinéraire d'une IA pédagogique souveraine](https://jediopenlab.hypotheses.org/209) | 6 juillet 2026 | Hors-piste B |

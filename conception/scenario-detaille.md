@@ -53,8 +53,8 @@ Le 7 octobre 2026, le macro-scénario a été aligné sur ces décisions : la c
 ```text
 Prologue · La copie n° 17
   -> Séquence 1 · La Grille
-  -> Séquence 2 · La Chaîne ........ -> Hors-piste B (facultatif)
-  -> Séquence 3 · Le Poids ......... -> Hors-piste A (facultatif)
+  -> Séquence 2 · La Chaîne
+  -> Séquence 3 · Le Poids
   -> Séquence 4 · La Matière
   -> Séquence 5 · Le Motif
   -> Séquence 6 · L'Effort (retournement)
@@ -157,7 +157,7 @@ Les textes en italique entre guillemets sont à dire ou afficher tels quels (voi
 
 **Dénouement (transition).** Une page « Mode d'emploi » :
 
-- six séquences d'environ 10 minutes, deux hors-pistes facultatifs, un épilogue d'environ 5 minutes ;
+- six séquences d'environ 10 minutes, un épilogue d'environ 5 minutes ;
 - deux rythmes : d'une traite, ou en feuilleton (une séquence par semaine) ;
 - trois niveaux de lecture : la carte (3 minutes), la séquence (10 minutes), le billet (45 minutes) ;
 - un carnet d'enquête personnel (wiki) pour noter, à chaque séquence, ce qui change pour son cours ;
@@ -306,7 +306,6 @@ La séquence 1 s'ouvre.
 - Carte : **La Chaîne**, « L'IA est appropriable dans les usages, rarement maîtrisable dans ses conditions de production. »
 - Carnet : *« Quel outil d'IA vos étudiants utilisent-ils le plus dans votre matière ? À combien des douze questions savez-vous répondre ? »*
 - Appel à l'action : *« Passer un outil de votre cours au test de souveraineté, avec le Pôle Accompagnement pédagogique. »*
-- Le hors-piste B s'ouvre.
 - Transition de la copie : *« Une chaîne, ça consomme. Je me demande combien j'ai coûté. »*
 
 **Mise en œuvre Moodle.** Zone texte et média ; Sondage ; Contenu interactif (Course Presentation, Drag and Drop) ; Fichier (fiche du test) ; Wiki ; Rendez-vous ; URL.
@@ -370,7 +369,6 @@ La séquence 1 s'ouvre.
 - Carte : **Le Poids**, « Une réponse d'IA pèse peu ; le régime de réponse permanente pèse lourd, et inégalement. »
 - Carnet : *« Un usage d'IA de votre cours pourrait-il descendre d'un format : un texte plutôt qu'une image, une recherche classique plutôt qu'une synthèse générative ? »*
 - Appel à l'action : *« Faire le point sur la sobriété numérique de votre enseignement, avec le Pôle Accompagnement pédagogique. »*
-- Le hors-piste A s'ouvre.
 - Transition de la copie : *« J'ai consommé de l'électricité, de l'eau, du sol. Mais de quoi suis-je faite, au juste ? »*
 
 **Mise en œuvre Moodle.** Zone texte et média ; Test ; Contenu interactif (Course Presentation, Sort the Paragraphs, Single Choice Set) ; Wiki ; Rendez-vous ; URL.
@@ -620,78 +618,6 @@ Chaque fin pose la même question, au participant et non à l'étudiant·e : *�
 
 ---
 
-### Scène B · Hors-piste : Itinéraire d'une IA pédagogique souveraine
-
-*5 minutes environ, à confirmer. Facultatif, s'ouvre après la séquence 2. Objectifs : OL6 ; OP-B (Comprendre). Billet : [Itinéraire d'une IA pédagogique souveraine](https://jediopenlab.hypotheses.org/209).*
-
-**Thème général.** Une IA qui sait se taire : la sobriété comme résultat d'ingénierie.
-
-**Contenu d'apprentissage.**
-
-- Learnix, preuve de concept : un assistant documentaire limité à un corpus choisi, sur un modèle Mistral interrogé via une API souveraine de l'AMUE ; mode requête, température à zéro, invite stricte, refus hors corpus testés.
-- Les limites de l'assemblage de briques génériques.
-- Doceria : une application de bureau légère qui interroge ILaaS, la fédération d'inférence souveraine de l'ESR ; sans extrait trouvé, le modèle n'est même pas interrogé ; connecteur Moodle en lecture seule, sans donnée personnelle, limité aux cours dont l'enseignant a donné son accord.
-- Une démarche plus qu'un produit : tout documenter, licences ouvertes.
-
-**Situation initiale.**
-
-> *« On m'a dit qu'il existait des IA capables de se taire. J'aimerais bien en rencontrer une. »*
-
-**Élément perturbateur.** La phrase d'ouverture du billet : *« Mon IA ne sait pas qui a gagné la coupe du monde en 98, et c'est une bonne chose. »* Pourquoi serait-ce une bonne chose ?
-
-**Développement (choix).** *Oracle ou documentaliste ?* (H5P Single Choice Set) : un assistant documentaire en ingénierie pédagogique reçoit quatre questions. Doit-il répondre, ou expliquer son silence ?
-
-| Question posée à l'assistant | Décision attendue |
-| --- | --- |
-| « Qu'est-ce que l'alignement pédagogique ? » (présent dans le corpus) | Répondre, en citant le document |
-| « Qui a gagné la coupe du monde en 98 ? » | Expliquer son silence : hors corpus |
-| « Quelle note a eue tel étudiant ? » | Refuser : donnée personnelle |
-| « Résume le plan de ce cours » (cours indexé avec accord) | Répondre |
-
-Puis : passer Doceria au test de souveraineté de la séquence 2.
-
-**Résolution (feedback).** *« Un assistant qui refuse utilement n'est pas un assistant en panne. Le refus se construit par des choix techniques et se vérifie par des tests documentés. »*
-
-**Dénouement (transition).** La copie : *« Si l'on m'avait écrite avec celle-là, j'aurais su d'où venait chacune de mes phrases. »* Badge « Hors-piste ». Appel à l'action : à trancher (simple échange sur la démarche, ou proposition de test), voir § 9.
-
-**Mise en œuvre Moodle.** Zone texte et média ; Contenu interactif (Single Choice Set) ; Wiki ; URL.
-
----
-
-### Scène A · Hors-piste : Le présentiel deviendra-t-il un privilège ?
-
-*5 minutes environ, à confirmer. Facultatif, s'ouvre après la séquence 3. Objectifs : OL6 ; OP-A (Comprendre). Billet : [Le présentiel deviendra-t-il un privilège ?](https://jediopenlab.hypotheses.org/379), état au 18 août 2026.*
-
-**Thème général.** Le dérèglement climatique et l'accès aux modalités de formation.
-
-**Contenu d'apprentissage.**
-
-- Le climat ferme déjà des écoles, en France aussi (le 22 juin 2026 : 845 écoles et collèges fermés).
-- L'inégalité modale : à diplôme théoriquement identique, tous les étudiants n'ont pas accès aux mêmes modalités de formation.
-- Le Covid a été de l'*emergency remote teaching*, pas de la formation à distance conçue comme telle.
-- La distance comme infrastructure de résilience, à construire avant la crise ; l'exemple des Campus connectés.
-- Deux futurs possibles ; la sobriété numérique comme condition de cohérence.
-
-**Situation initiale.**
-
-> *« 22 juin 2026. Des pointes au-delà de 42 °C, 845 écoles et collèges fermés. Et si, la semaine prochaine, le cours pour lequel on m'a écrite passait à distance ? »*
-
-**Élément perturbateur.** Sondage anonyme : *« Le présentiel deviendra-t-il un privilège ? »* Oui ; non ; je ne sais pas.
-
-**Développement (choix).**
-
-1. *Étudiant A, étudiant B* (H5P Drag and Drop) : répartir les ressources entre les deux profils du billet. A : campus, enseignants présents, bibliothèque, laboratoire, pairs, tutorat. B : LMS, visioconférences, ressources numériques, domicile.
-2. *Deux futurs* (Sondage anonyme) : lequel vous paraît le plus probable ?
-3. Option locale : une carte (H5P Image Hotspots) du polder des wateringues et des quatre sites de l'ULCO.
-
-**Résolution (feedback).** *« A et B préparent le même diplôme. Ils n'ont pas la même expérience universitaire. Le billet appelle cela l'inégalité modale. »*
-
-**Dénouement (transition).** La copie : *« Je suis un rapport : je voyage bien. Mais un cours n'est pas qu'une suite de documents. »* Carnet : *« Si votre cours basculait à distance lundi, que perdrait-il en premier ? »* Appel à l'action : *« Concevoir une version à distance robuste de votre cours, avant d'en avoir besoin, avec le Pôle Accompagnement pédagogique. »* Badge « Hors-piste ».
-
-**Mise en œuvre Moodle.** Zone texte et média ; Sondage ; Contenu interactif (Drag and Drop, Image Hotspots) ; Wiki ; Rendez-vous ; URL.
-
----
-
 ## 7. Les textes transverses
 
 ### 7.1 Les cartes du dossier
@@ -719,15 +645,12 @@ Tous renvoient à l'activité Rendez-vous (créneaux de 30 minutes) ou au formul
 | Séquence 5 | Construire une séance sur ces questions avec vos étudiants | 30 min |
 | Séquence 6 | Repenser une activité ou une évaluation pour protéger un effort | 30 min |
 | Épilogue | Rendez-vous, atelier ou demande d'accompagnement | Au choix |
-| Hors-piste A | Concevoir une version à distance robuste de votre cours | 30 min |
-| Hors-piste B | À trancher | |
 
 ### 7.3 Les badges
 
 | Badge | Critère |
 | --- | --- |
 | La Grille, La Chaîne, Le Poids, La Matière, Le Motif, L'Effort | Épreuve de la séquence terminée et note du carnet rédigée |
-| Hors-piste | L'un des deux hors-pistes terminé |
 | Copie conforme ? | Les six cartes et l'entretien mené jusqu'à l'une des fins |
 
 ---
@@ -742,8 +665,7 @@ Le macro-scénario a été aligné le 7 octobre 2026 (personnage narrateur, nom 
 
 - [ ] Version du Moodle de Centrale Lille, pour confirmer les extensions du § 4.
 - [ ] Types H5P activés dans la banque de contenus (Branching Scenario, Timeline, Dialog Cards, Image Hotspots notamment).
-- [ ] Appel à l'action du hors-piste B : échange sur la démarche ou proposition de test de Doceria.
-- [ ] Durée réelle des séquences et des hors-pistes, à mesurer au test.
+- [ ] Durée réelle des séquences, à mesurer au test.
 - [ ] Mise à jour de la fiche de conception et du macro-scénario en v0.2.
 
 ## 10. À produire au développement

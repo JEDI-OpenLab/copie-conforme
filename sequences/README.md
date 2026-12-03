@@ -53,16 +53,12 @@ Aucune épreuve n'est chronométrée, aucune erreur n'est pénalisée : la corr
 
 Le scénario détaillé ne donne pas encore ces textes ; le jeu fonctionne sans eux, avec les solutions de repli indiquées.
 
-- **L'essentiel en trois idées**, pour chaque séquence et chaque hors-piste, avec renvoi au passage du billet. En attendant, le jeu affiche le « contenu d'apprentissage » du scénario détaillé.
+- **L'essentiel en trois idées**, pour chaque séquence, avec renvoi au passage du billet. En attendant, le jeu affiche le « contenu d'apprentissage » du scénario détaillé.
 - **Séquence 1, la grille** : l'exemple tiré du billet qui accompagne chaque erreur (Recall, Smart Compose…). En attendant, la bonne association seule.
 - **Séquence 2, la chaîne** : la phrase du billet qui accompagne chaque étage révélé. En attendant, seule la précision sur les annotateurs.
 - **Séquence 4, la frise** : le renvoi de chaque jalon au paragraphe du billet.
 - **Séquence 5, l'appariement** : le renvoi de chaque catégorie à sa séquence (il figure déjà entre parenthèses dans les constats).
-- **Hors-piste A** : les options du sondage « Deux futurs » et la carte du polder (option locale) ; non intégrés.
-- **Hors-piste B** : le passage de Doceria au test de souveraineté ; l'appel à l'action, à trancher.
 - **Prologue, mode d'emploi** : les deux puces adaptées à la version web (carnet et données), à valider.
-- **Hors-piste A, l'épreuve** : une phrase qui présente les deux profils du billet (étudiant A, étudiant B). Sans elle, la répartition des ressources se fait par déduction plutôt qu'à partir du billet.
-- **Hors-piste B, la consigne** : elle annonce deux décisions (répondre ou expliquer son silence), l'épreuve en propose trois (avec « Refuser »).
 - **Séquence 3, L'essentiel** : définir « sidération » et « anesthésie », sur lesquelles porte la deuxième épreuve.
 - **Séquence 4, les cartes de la provenance** : elles se retournent sans que le joueur réponde d'abord. Pour l'objectif OP4 (Appliquer), une consigne pourrait demander de répondre à chaque question avant de retourner la carte.
 - **Séquence 5, les consignes** : celles de « Exploité ou approprié ? » et de « Quelle chose bon marché ? » répètent le titre de l'épreuve (le jeu ne les affiche donc pas) ; un retour pour l'accroche, qui n'affiche aucun texte dans la version web.

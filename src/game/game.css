@@ -64,6 +64,11 @@ a {
 	outline: 3px solid var(--focus);
 	outline-offset: 2px;
 }
+/* Titres et zones qui reçoivent le focus par script (lecteurs d'écran) : pas
+   de cadre, ce ne sont pas des commandes. */
+[tabindex='-1']:focus {
+	outline: none;
+}
 .sr-only {
 	position: absolute;
 	width: 1px;

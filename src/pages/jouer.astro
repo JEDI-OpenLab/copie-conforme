@@ -83,9 +83,6 @@ const epreuves = (s: Scene) => [...s.epreuves.map((e) => inline(e.nom)), ...(s.e
 								<div class="r-branche">
 									<span class="node node-sm" aria-hidden="true" set:html={glypheSvg(b.id)} />
 									<div>
-										<span class="r-eyebrow">
-											{label(b)} · facultatif · {b.duree}
-										</span>
 										<strong class="r-titre r-titre-sm">{b.titre}</strong>
 										<span class="r-theme" set:html={inline(b.theme)} />
 									</div>

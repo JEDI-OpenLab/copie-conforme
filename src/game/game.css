@@ -268,10 +268,6 @@ h3.sub {
 	border-top: 1px solid var(--line);
 	margin-top: 2.5rem;
 }
-.side-open {
-	flex-basis: 100%;
-	margin: 0;
-}
 
 /* ---------- Dossier ---------- */
 .hero {
@@ -1261,10 +1257,6 @@ textarea {
 
 /* ---------- L'itinéraire du dossier ---------- */
 .parcours.rail,
-.parcours.branches {
-	position: relative;
-	padding-left: 2rem;
-}
 .parcours.rail::before {
 	content: '';
 	position: absolute;
@@ -1275,9 +1267,6 @@ textarea {
 	background: var(--line);
 }
 .parcours.rail > li,
-.parcours.branches > li {
-	position: relative;
-}
 .parcours.rail > li::before {
 	content: '';
 	position: absolute;
@@ -1323,20 +1312,6 @@ textarea {
 }
 .parcours.rail > li.locked::before {
 	border-style: dashed;
-}
-.parcours.branches > li::before {
-	content: '';
-	position: absolute;
-	left: -1.3rem;
-	top: -0.25rem;
-	width: 1.3rem;
-	height: calc(50% + 0.25rem);
-	border-left: 2px solid var(--line);
-	border-bottom: 2px solid var(--line);
-	border-bottom-left-radius: 0.8rem;
-}
-.parcours.branches > li.done::before {
-	border-color: var(--ok);
 }
 
 /* ---------- Socle commun des visuels ---------- */

@@ -6,7 +6,7 @@
 
 ## 3 décembre 2026 · Plus de hors-pistes
 
-Les deux hors-pistes (« Le présentiel deviendra-t-il un privilège ? » et « Itinéraire d'une IA pédagogique souveraine ») sont retirés du jeu : ils s'éloignaient de l'objectif pédagogique. Le parcours compte un prologue, six séquences et un épilogue. Disparaissent avec eux les objectifs OP-A et OP-B, l'objectif ludique OL6 (explorer les zones facultatives) et le badge « Hors-piste ». La correspondance avec le référentiel de l'UNESCO perd l'appui du hors-piste B sur la compétence 3.2, qui reste couverte en partie par la séquence 3.
+Les deux hors-pistes (« Le présentiel deviendra-t-il un privilège ? » et « Itinéraire d'une IA pédagogique souveraine ») sont retirés du jeu : ils s'éloignaient de l'objectif pédagogique. Le parcours compte un prologue, six séquences et un épilogue. Disparaissent avec eux les objectifs OP-A et OP-B, l'objectif ludique OL6 (explorer les zones facultatives ; l'ancien OL7, découvrir où se situent ses collègues, devient OL6) et le badge « Hors-piste ». La correspondance avec le référentiel de l'UNESCO perd l'appui du hors-piste B sur la compétence 3.2, qui reste couverte en partie par la séquence 3.
 
 ## 3 décembre 2026 · Des visuels qui mettent la correction en forme
 

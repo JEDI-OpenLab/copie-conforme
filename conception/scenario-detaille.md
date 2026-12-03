@@ -129,7 +129,7 @@ Les textes en italique entre guillemets sont à dire ou afficher tels quels (voi
 
 ### Scène 0 · Prologue : la copie n° 17
 
-*Environ 2 minutes. Objectifs : OL2, OL7. Pas d'objectif pédagogique évalué : c'est un diagnostic. Aucun billet.*
+*Environ 2 minutes. Objectifs : OL2, OL6. Pas d'objectif pédagogique évalué : c'est un diagnostic. Aucun billet.*
 
 **Thème général.** L'entrée dans l'enquête.
 
@@ -176,7 +176,7 @@ La séquence 1 s'ouvre.
 
 ### Scène 1 · La Grille
 
-*Environ 10 minutes. Objectifs : OL4, OL7 ; OP1 (Appliquer). Billet : [Peut-on encore interdire l'IA ?](https://jediopenlab.hypotheses.org/197), exemples valables au 27 mai 2026.*
+*Environ 10 minutes. Objectifs : OL4, OL6 ; OP1 (Appliquer). Billet : [Peut-on encore interdire l'IA ?](https://jediopenlab.hypotheses.org/197), exemples valables au 27 mai 2026.*
 
 **Thème général.** L'IA n'est plus un outil qu'on ouvre : c'est une couche des environnements numériques.
 
@@ -439,7 +439,7 @@ La séquence 1 s'ouvre.
 
 ### Scène 5 · Le Motif
 
-*Environ 10 minutes. Objectifs : OL4, OL7 ; OP5 (Évaluer). Billet : [L'IA, dernier avatar du capitalocène ?](https://jediopenlab.hypotheses.org/421).*
+*Environ 10 minutes. Objectifs : OL4, OL6 ; OP5 (Évaluer). Billet : [L'IA, dernier avatar du capitalocène ?](https://jediopenlab.hypotheses.org/421).*
 
 **Thème général.** Un même motif à chaque étage, lu avec une grille d'économie politique, présentée avec ses limites.
 

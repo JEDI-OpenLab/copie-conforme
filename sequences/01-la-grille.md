@@ -4,7 +4,7 @@ type: sequence
 numero: 1
 titre: La Grille
 duree: environ 10 minutes
-objectifs: OL4, OL7 ; OP1 (Appliquer)
+objectifs: OL4, OL6 ; OP1 (Appliquer)
 billet:
   titre: Peut-on encore interdire l'IA ?
   url: https://jediopenlab.hypotheses.org/197

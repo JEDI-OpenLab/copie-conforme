@@ -40,7 +40,7 @@ Le jeu fonctionne quand réussir le jeu suppose de mobiliser l'apprentissage vis
 | OL3 | Conduire l'entretien avec la personne qui a rendu la copie jusqu'à la fin complète | Choix à conséquences (scénario à embranchements) | La fin complète ; l'entretien se rejoue |
 | OL4 | Réussir l'épreuve de chaque séquence | Appariement, tri, estimation, glisser-déposer | La carte de la séquence et son badge |
 | OL5 | Viser juste sur sa propre certitude | Pari sur le degré de certitude (séquence 6) | Un score de calibration |
-| OL7 | Découvrir où se situent ses collègues | Sondages dont la réponse collective n'apparaît qu'après avoir répondu | La répartition anonyme des réponses |
+| OL6 | Découvrir où se situent ses collègues | Sondages dont la réponse collective n'apparaît qu'après avoir répondu | La répartition anonyme des réponses |
 
 ### 2.2 Les objectifs pédagogiques
 
@@ -62,12 +62,12 @@ Pour chaque séquence : ce que le joueur cherche (ludique), ce qu'il fait, et c
 
 | Séquence | Objectif ludique | Action du joueur | Mécanique | Objectif pédagogique servi | Feedback | Trace |
 | --- | --- | --- | --- | --- | --- | --- |
-| Prologue | OL2, OL7 | Choisir son premier réflexe face à la copie | Sondage à résultat révélé | Diagnostic, pas d'objectif évalué | Répartition des réponses des collègues | Réponse anonyme, reprise à l'épilogue |
-| Séquence 1 · La Grille | OL4, OL7 | Associer les huit dimensions à leurs questions ; placer le curseur d'assistance de son module | Appariement ; sondage | OP1 | Correction expliquée ; position des collègues | Score ; note du carnet |
+| Prologue | OL2, OL6 | Choisir son premier réflexe face à la copie | Sondage à résultat révélé | Diagnostic, pas d'objectif évalué | Répartition des réponses des collègues | Réponse anonyme, reprise à l'épilogue |
+| Séquence 1 · La Grille | OL4, OL6 | Associer les huit dimensions à leurs questions ; placer le curseur d'assistance de son module | Appariement ; sondage | OP1 | Correction expliquée ; position des collègues | Score ; note du carnet |
 | Séquence 2 · La Chaîne | OL4 | Reconstituer les étages de la chaîne ; passer un outil au test de souveraineté | Glisser-déposer ; liste de contrôle | OP2 | Étage correct révélé ; questions restées sans réponse | Score ; fiche du test ; note du carnet |
 | Séquence 3 · Le Poids | OL4 | Estimer, puis classer cinq usages du plus léger au plus lourd ; qualifier des façons de présenter un chiffre | Estimation ; tri ; choix simple | OP3 | Ordre de grandeur révélé et commenté | Score ; note du carnet |
 | Séquence 4 · La Matière | OL4 | Ordonner les jalons judiciaires ; retourner les cartes de provenance sur une phrase du rapport | Frise ; cartes à retourner | OP4 | Ce qu'on peut savoir, ce qu'on ne peut pas | Score ; note du carnet |
-| Séquence 5 · Le Motif | OL4, OL7 | Trier « exploité ou approprié » ; relier constats et « choses bon marché » ; voter pour l'objection la plus forte | Tri ; appariement ; vote | OP5 | Correction ; répartition des votes | Score ; vote ; forum facultatif |
+| Séquence 5 · Le Motif | OL4, OL6 | Trier « exploité ou approprié » ; relier constats et « choses bon marché » ; voter pour l'objection la plus forte | Tri ; appariement ; vote | OP5 | Correction ; répartition des votes | Score ; vote ; forum facultatif |
 | Séquence 6 · L'Effort | OL4, OL5 | Parier sur sa certitude ; ranger huit gestes sous les quatre efforts | Quiz à degré de certitude ; glisser-déposer | OP6 | Score de calibration ; correction | Score ; note du carnet |
 | Épilogue · L'entretien | OL1, OL2, OL3 | Conduire l'entretien avec la personne qui a rendu la copie | Scénario à embranchements | OP7 | Conséquence narrative, puis question sur sa propre consigne | Fin atteinte ; proposition au carnet |
 
@@ -151,12 +151,12 @@ Le dossier est bouclé. Le prologue revient : votre premier réflexe, relu à l
 
 | N° | Séquence | Question du billet | Fonction dans le récit | Objectifs ludiques | Objectifs pédagogiques | Durée | S'ouvre après |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Prologue · La copie n° 17 | aucune | Exposition et élément perturbateur | OL2, OL7 | Diagnostic | 2 min | Inscription |
-| 1 | Séquence 1 · La Grille | Peut-on encore interdire l'IA ? | Première fausse piste : « une IA a-t-elle été utilisée ? » | OL4, OL7 | OP1 | 10 min | Prologue |
+| 0 | Prologue · La copie n° 17 | aucune | Exposition et élément perturbateur | OL2, OL6 | Diagnostic | 2 min | Inscription |
+| 1 | Séquence 1 · La Grille | Peut-on encore interdire l'IA ? | Première fausse piste : « une IA a-t-elle été utilisée ? » | OL4, OL6 | OP1 | 10 min | Prologue |
 | 2 | Séquence 2 · La Chaîne | À qui appartient l'IA qu'on utilise ? | Remonter vers l'outil | OL4 | OP2 | 10 min | Séquence 1 |
 | 3 | Séquence 3 · Le Poids | Combien pèse une réponse d'IA ? | Remonter vers l'infrastructure physique | OL4 | OP3 | 10 min | Séquence 2 |
 | 4 | Séquence 4 · La Matière | Avec quoi l'IA est-elle entraînée ? | Remonter vers les données | OL4 | OP4 | 10 min | Séquence 3 |
-| 5 | Séquence 5 · Le Motif | L'IA, dernier avatar du capitalocène ? | Relier les indices | OL4, OL7 | OP5 | 10 min | Séquence 4 |
+| 5 | Séquence 5 · Le Motif | L'IA, dernier avatar du capitalocène ? | Relier les indices | OL4, OL6 | OP5 | 10 min | Séquence 4 |
 | 6 | Séquence 6 · L'Effort | Que devient l'apprendre quand la machine sait répondre ? | Retournement | OL4, OL5 | OP6 | 10 min | Séquence 5 |
 | 7 | Épilogue · L'entretien | Prolonge le billet 6 | Résolution et dénouement | OL1, OL2, OL3 | OP7 | 5 min | Séquence 6 |
 

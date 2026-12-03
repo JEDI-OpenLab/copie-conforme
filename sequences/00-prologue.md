@@ -4,7 +4,7 @@ type: prologue
 numero: 0
 titre: La copie n° 17
 duree: environ 2 minutes
-objectifs: "OL2, OL7. Pas d'objectif pédagogique évalué : c'est un diagnostic."
+objectifs: "OL2, OL6. Pas d'objectif pédagogique évalué : c'est un diagnostic."
 ---
 
 # Prologue · La copie n° 17

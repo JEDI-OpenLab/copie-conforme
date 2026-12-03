@@ -38,7 +38,7 @@ export type Entretien = {
 
 export type Scene = {
 	id: string;
-	type: 'prologue' | 'sequence' | 'epilogue' | 'hors-piste';
+	type: 'prologue' | 'sequence' | 'epilogue';
 	numero: string;
 	titre: string;
 	duree: string;

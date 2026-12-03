@@ -4,7 +4,7 @@ type: sequence
 numero: 5
 titre: Le Motif
 duree: environ 10 minutes
-objectifs: OL4, OL7 ; OP5 (Évaluer)
+objectifs: OL4, OL6 ; OP5 (Évaluer)
 billet:
   titre: L'IA, dernier avatar du capitalocène ?
   url: https://jediopenlab.hypotheses.org/421

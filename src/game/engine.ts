@@ -51,13 +51,12 @@ const reach = (s: Scene) => {
 };
 
 const sequences = () => data.scenes.filter((s) => s.type === 'sequence');
-const mainPath = () => data.scenes.filter((s) => s.type !== 'hors-piste');
+const mainPath = () => data.scenes;
 const badgeFinal = () => sequences().every(complete) && store.get().fins.length > 0;
 
 function sceneLabel(s: Scene) {
 	if (s.type === 'prologue') return 'Prologue';
 	if (s.type === 'epilogue') return 'Épilogue';
-	if (s.type === 'hors-piste') return `Hors-piste ${s.numero}`;
 	return `Séquence ${s.numero}`;
 }
 
@@ -67,8 +66,8 @@ let saveTimer: number | undefined;
 function report() {
 	const main = mainPath();
 	const done = main.filter(complete).length;
-	// Score : les épreuves du parcours principal. Les accroches se jouent
-	// « avant toute lecture, sans note » et les hors-pistes sont facultatifs.
+	// Score : les épreuves du parcours. Les accroches se jouent
+	// « avant toute lecture, sans note ».
 	let raw = 0;
 	let max = 0;
 	const answers = store.get().answers;
@@ -239,7 +238,7 @@ function sceneRow(s: Scene) {
 	const body = [
 		h('span', { class: 'row-num' }, glyphe(s.id, 'glyphe row-glyphe'), sceneLabel(s)),
 		h('span', { class: 'row-title' }, s.titre),
-		h('span', { class: 'row-meta' }, s.type === 'hors-piste' && s.apres && st.cls !== 'locked' ? `${s.duree} · après ${sceneLabel(byId(s.apres))}` : s.duree),
+		h('span', { class: 'row-meta' }, s.duree),
 		h('span', { class: `status status-${st.cls}` }, st.label),
 	];
 	return h('li', { class: `parcours-row ${st.cls}` }, st.cls === 'locked' ? h('div', { class: 'row-inner', 'aria-disabled': 'true' }, body) : h('a', { class: 'row-inner', href: `#/s/${s.id}` }, body));
@@ -369,7 +368,7 @@ function stepper(s: Scene, list: Step[], current: number) {
 function reward(s: Scene) {
 	const earned = complete(s);
 	if (!s.carte) {
-		return h('div', { 'data-fin-reward': true }, earned ? h('p', { class: 'reward' }, s.type === 'hors-piste' ? 'Hors-piste terminé : le badge « Hors-piste » est à vous.' : 'Scène terminée.') : null);
+		return h('div', { 'data-fin-reward': true }, earned ? h('p', { class: 'reward' }, 'Scène terminée.') : null);
 	}
 	return h(
 		'div',
@@ -589,14 +588,10 @@ function viewScene(s: Scene, n: number | null) {
 			if (!done && why) nav.append(h('p', { class: 'hint nav-why', id: 'nav-why' }, why));
 		} else {
 			if (step.kind === 'fin' && !s.carnet) markViewed();
-			const following = data.scenes.find((x) => x.apres === s.id && x.type !== 'hors-piste');
-			const side = data.scenes.filter((x) => x.apres === s.id && x.type === 'hors-piste');
+			const following = data.scenes.find((x) => x.apres === s.id);
 			if (s.type === 'epilogue') nav.append(link('#/bilan', 'Voir le dossier bouclé →', 'btn btn-primary'));
 			else if (following && complete(s)) nav.append(link(`#/s/${following.id}`, `${sceneLabel(following)} · ${following.titre} →`, 'btn btn-primary'));
 			nav.append(link('#/', 'Retour au dossier', 'btn btn-quiet'));
-			if (side.length && complete(s)) {
-				nav.append(h('p', { class: 'hint side-open' }, `Ouvert : `, side.map((x, i) => [i ? ', ' : '', h('a', { href: `#/s/${x.id}` }, `${sceneLabel(x)} · ${x.titre}`)]), ' (facultatif).'));
-			}
 		}
 	};
 

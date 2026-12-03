@@ -612,7 +612,18 @@ function viewScene(s: Scene, n: number | null) {
 			body = sceneStep(s);
 			break;
 		case 'essentiel':
-			body = [h('div', { class: 'essentiel', html: s.essentiel! }), billetLink(s)];
+			body = [
+				h('div', { class: 'essentiel', html: s.essentiel! }),
+				s.audio
+					? h(
+							'details',
+							{ class: 'audio-script' },
+							h('summary', {}, h('span', { class: 'as-titre' }, 'La version audio'), h('span', { class: 'as-etat' }, 'enregistrement à venir · lire le script')),
+							h('div', { class: 'as-texte', html: s.audio }),
+						)
+					: null,
+				billetLink(s),
+			];
 			break;
 		case 'mode':
 			body = [h('div', { class: 'mode', html: s.modeEmploi! })];

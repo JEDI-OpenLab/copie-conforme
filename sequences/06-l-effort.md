@@ -51,6 +51,20 @@ Vrai ou faux, et avec quel degré de certitude ?
 - La vigilance épistémique tourne à vide face à des énoncés sans provenance.
 - Quatre efforts à protéger : formulation, vérification, appropriation, réflexivité. L'apprentissage devient un choix d'architecture.
 
+## Le script audio
+
+<!-- Brouillon rédigé par Claude le 3 décembre 2026 à partir du billet, à valider par l'auteur. Texte à dire par la voix de la copie, environ 2 min 30. Il ne donne pas les réponses des épreuves. -->
+
+Vous savez d'où je viens. Reste la question qui compte pour vous : ce que j'ai laissé dans la tête de la personne qui m'a rendue. Trois idées.
+
+Première idée : la performance n'est pas l'apprentissage. Soderstrom et Bjork l'ont établi : ce qui améliore la réussite immédiate dégrade souvent l'apprentissage durable. Récupérer en mémoire, espacer, devoir produire une réponse avant de la recevoir : ces « difficultés désirables » gênent sur le moment, et ce sont elles qui font retenir. Or un assistant optimise la tâche réussie. Nous avons toujours déchargé notre mémoire, sur un carnet ou une calculatrice ; l'IA change l'échelle et l'objet de cette décharge : on peut désormais déléguer la formulation et le raisonnement. Moi, je suis une performance. Je ne dis rien de la compétence.
+
+Deuxième idée : l'effet dépend de ce que l'IA remplace. Quand l'outil fait l'exercice à la place de l'étudiant, les signaux sont préoccupants : on couvre plus de contenu, on comprend moins en profondeur, et les bénéfices perçus dépassent les bénéfices réels. Quand il est configuré en tuteur qui questionne et demande de justifier, des effets positifs existent. Mais l'usage spontané va vers la substitution, plus simple et plus rapide : les usages qui soutiennent doivent être conçus. Prudence, toutefois : la recherche est jeune, affirmative sur les mécanismes, prudente sur l'ampleur. Et le problème n'est pas la triche. En août 2026, un rapport du MIT a jugé les détecteurs peu fiables et décrit une « rivière souterraine de suspicion mutuelle » entre enseignants et étudiants.
+
+Troisième idée : protéger les efforts qui font apprendre. Face à des énoncés fluides, sans auteur ni provenance, notre vigilance épistémique tourne à vide. Le billet nomme quatre efforts à préserver. La formulation : produire d'abord. La vérification : contrôler, au lieu de déléguer sa vigilance. L'appropriation : défendre et expliquer ce qu'on a produit. La réflexivité : revenir sur sa manière d'utiliser l'outil. Hier, l'effort était garanti par défaut. Aujourd'hui, il ne survit que s'il est conçu. L'apprentissage devient un choix d'architecture.
+
+*Passages du billet : « Mémoire, effort, performance et apprentissage » ; « Ce que montrent les études : l'effet dépend de ce que l'IA remplace » ; « De la triche à la délégation cognitive » ; « Quand la dé-documentation devient un problème d'apprentissage » ; « Productive struggle ».*
+
 ## L'épreuve : Les quatre efforts
 
 <!-- type: categories -->

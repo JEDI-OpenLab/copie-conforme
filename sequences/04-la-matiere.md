@@ -15,7 +15,7 @@ apres: poids
 
 # Séquence 4 · La Matière
 
-<!-- Séquence la plus périssable : à revoir à chaque session (scénario détaillé). -->
+<!-- Séquence la plus périssable : à revoir à chaque session (scénario détaillé). -->
 
 ## Thème
 
@@ -47,6 +47,20 @@ Vrai ou faux : « Ce qui est publiquement accessible en ligne peut librement s
 - Un marché de licences à deux vitesses ; les communs qui se referment.
 - Nos traces deviennent matière : le billet parle d'un surplus devenu « expressif » (nos questions, nos brouillons, nos corrections).
 - La dé-documentation : une sortie sans provenance est dé-documentée, même quand elle est exacte. D'où la littératie de la provenance.
+
+## Le script audio
+
+<!-- Brouillon rédigé par Claude le 3 décembre 2026 à partir du billet, à valider par l'auteur. Texte à dire par la voix de la copie, environ 2 min 30. Il ne donne pas les réponses des épreuves. -->
+
+Une de mes phrases vous a semblé familière. Je ne l'ai jamais lue, et pourtant je la porte. Trois idées pour comprendre comment.
+
+Première idée : les modèles ne sont pas entraînés sur des « données », mais sur des mondes documentaires rendus calculables. Des œuvres protégées, des livres, y compris venus de bibliothèques pirates. Des communs : Wikipédia, les archives ouvertes, le code libre. Des traces d'usage, et le travail des annotateurs. Et l'on sait de moins en moins ce qu'il y a dedans : l'opacité croît avec la valeur commerciale. L'usage lui-même devient matière : nos questions, nos brouillons, nos corrections peuvent nourrir les versions suivantes. Le billet appelle cela un surplus devenu « expressif ». Une copie d'étudiant soumise à un outil non cadré est, potentiellement, un intrant.
+
+Deuxième idée : « publiquement accessible » ne veut pas dire « librement entraînable ». En Europe, l'AI Act demande aux fournisseurs de publier un résumé des contenus d'entraînement, et la Commission peut désormais sanctionner. Mais un résumé n'est pas une liste d'œuvres auditables une à une. Aux États-Unis, au Royaume-Uni, en France, des procès disputent ce droit de prendre. Et la mémorisation complique tout : un modèle peut parfois restituer des fragments substantiels de ses textes d'entraînement. La frontière entre le corpus et les sorties saute. Pendant ce temps, un marché de licences se forme, mais pour ceux qui ont du poids ; et les communs, aspirés sans contrepartie, se referment.
+
+Troisième idée : la dé-documentation. Un dispositif qui ingère des millions d'œuvres sans registre et restitue des énoncés sans provenance détache les phrases de leurs sources, de leurs auteurs, de leurs contextes. Le billet propose ce mot comme hypothèse de travail, et il fait voir ceci : l'hallucination n'est pas le seul problème. Même exacte, une sortie sans provenance est déjà dé-documentée. D'où une littératie de la provenance : savoir demander, devant chaque sortie fluide, d'où cela vient.
+
+*Passages du billet : « Ce qu'il y a dans le ventre des LLM, et pourquoi on ne le sait plus » ; « “Publiquement accessible” ne veut pas dire “librement entraînable” » ; « La mémorisation, ou la fin de la frontière entre l'amont et l'aval » ; « Nos traces comme intrant » ; « Autorialité et traçabilité dissoutes ».*
 
 ## L'épreuve : Le feuilleton judiciaire
 

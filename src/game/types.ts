@@ -48,6 +48,8 @@ export type Scene = {
 	scene: Bloc[];
 	accroche?: Epreuve;
 	essentiel?: string;
+	/** Script de l'audio de « L'essentiel », en attendant l'enregistrement. */
+	audio?: string;
 	epreuves: Epreuve[];
 	entretien?: Entretien;
 	modeEmploi?: string;

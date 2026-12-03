@@ -26,15 +26,21 @@ const reference = norm(
 );
 
 let total = 0;
+let drafts = 0;
 const missing = [];
 for (const file of readdirSync(join(root, 'sequences')).filter((f) => /^[0-9AB].*\.md$/.test(f))) {
 	const src = readFileSync(join(root, 'sequences', file), 'utf8').replace(/^---\n[\s\S]*?\n---\n/, '');
 	const tree = fromMarkdown(src, { extensions: [gfm()], mdastExtensions: [gfmFromMarkdown()] });
 	let section = '';
 	let webVersion = false;
+	let brouillon = false;
 	const check = (text, where) => {
 		const t = norm(text.replace(/^Feedback( \(Moodle\))?\.\s*/, ''));
 		if (t.length < 4) return;
+		if (brouillon) {
+			drafts++;
+			return;
+		}
 		total++;
 		if (!reference.includes(t)) missing.push({ file, section, where, text: text.trim(), web: webVersion });
 	};
@@ -42,6 +48,8 @@ for (const file of readdirSync(join(root, 'sequences')).filter((f) => /^[0-9AB].
 		if (node.type === 'heading') {
 			section = toString(node);
 			webVersion = false;
+			// Les scripts audio sont des brouillons, absents du scénario détaillé.
+			brouillon = section === 'Le script audio';
 			return;
 		}
 		if (node.type === 'html') {
@@ -67,7 +75,7 @@ for (const file of readdirSync(join(root, 'sequences')).filter((f) => /^[0-9AB].
 
 const web = missing.filter((m) => m.web);
 const real = missing.filter((m) => !m.web);
-console.log(`check : ${total} textes vérifiés, ${real.length} absents du scénario détaillé, ${web.length} adaptés à la version web.`);
+console.log(`check : ${total} textes vérifiés, ${real.length} absents du scénario détaillé, ${web.length} adaptés à la version web, ${drafts} paragraphes de scripts audio (brouillons, non vérifiés).`);
 for (const m of web) console.log(`  [version web] ${m.file} · ${m.section} : ${m.text.slice(0, 110)}`);
 for (const m of real) console.log(`  [absent] ${m.file} · ${m.section} (${m.where}) : ${m.text.slice(0, 110)}`);
 process.exitCode = real.length ? 1 : 0;

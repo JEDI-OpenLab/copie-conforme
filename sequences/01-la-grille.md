@@ -52,6 +52,20 @@ Parmi ces gestes, lesquels mobilisent une IA ?
 - L'évaluation porte sur l'activité déléguée, pas sur l'outil.
 - L'hallucination : le vrai et le faux sortent du même calcul ; la vérification est externe.
 
+## Le script audio
+
+<!-- Brouillon rédigé par Claude le 3 décembre 2026 à partir du billet, à valider par l'auteur. Texte à dire par la voix de la copie, environ 2 min 30. Il ne donne pas les réponses des épreuves. -->
+
+Vous vous demandez si une IA m'a écrite. Voici ce que j'ai appris en cherchant la réponse. Trois idées.
+
+Première idée : l'IA n'est plus un outil qu'on ouvre, c'est une couche. Elle est transversale : elle traverse les systèmes d'exploitation, les navigateurs, les messageries, les téléphones. Elle est souvent invisible : on profite d'une correction ou d'un résumé sans savoir qu'un modèle intervient. Elle est intégrée par défaut. Et elle se déploie à plusieurs niveaux à la fois : sur l'appareil, dans le système, dans l'application, dans le cloud. Cela ne veut pas dire que tout est IA : repérer deux fichiers strictement identiques, un calcul classique le fait très bien.
+
+Deuxième idée : la question « avez-vous utilisé une IA ? » devient fragile. La réponse honnête est souvent : je ne sais pas. Le billet propose de remplacer ce oui ou non par huit dimensions d'analyse : la visibilité, l'intentionnalité, la localisation, la générativité, la personnalisation, le contrôle, la responsabilité, la traçabilité. Et, pour écrire une règle, de nommer des niveaux d'assistance, de la correction orthographique à la production complète. La question utile n'est plus « quel outil ? », mais « quelle part de l'activité a été déléguée ? ». L'enjeu est de préserver les apprentissages visés, pas de faire la police d'une catégorie technique devenue diffuse.
+
+Troisième idée : l'hallucination n'est pas une panne. Le vrai et le faux sortent du même calcul. Une référence inventée a la forme d'une référence ; un fait inventé a la forme d'un fait. Aucun indice dans le texte ne permet de les distinguer de manière fiable : une incohérence peut alerter, elle n'établit rien. La vérification est donc externe. Il faut sortir de la réponse : citer, vérifier, croiser. Retenez-le : vous en aurez besoin pour l'une de mes références.
+
+*Passages du billet : « La thèse : l'IA comme couche systémique » ; « Ce que cette évolution change pour l'analyse des usages » ; « Enjeux pour l'enseignement supérieur ».*
+
 ## L'épreuve : La grille
 
 <!-- type: appariement -->

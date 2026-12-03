@@ -597,6 +597,55 @@ a.row-inner:hover {
 .mode li {
 	margin: 0.5rem 0;
 }
+/* Le script de l'audio, replié, en attendant l'enregistrement. */
+.audio-script {
+	margin: 1.5rem 0 1rem;
+	border: 1px solid var(--line);
+	border-radius: 0.75rem;
+	background: var(--surface);
+}
+.audio-script summary {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0.25rem 0.75rem;
+	padding: 0.8rem 1rem;
+	cursor: pointer;
+	list-style: none;
+}
+.audio-script summary::-webkit-details-marker {
+	display: none;
+}
+.audio-script summary::before {
+	content: '';
+	align-self: center;
+	width: 0.55rem;
+	height: 0.55rem;
+	border-right: 2px solid var(--accent);
+	border-bottom: 2px solid var(--accent);
+	transform: rotate(-45deg);
+	transition: transform 0.15s;
+}
+.audio-script[open] summary::before {
+	transform: rotate(45deg);
+}
+.as-titre {
+	font-weight: 700;
+}
+.as-etat {
+	font-size: 0.88rem;
+	color: var(--muted);
+}
+.as-texte {
+	padding: 0 1.25rem 0.5rem 2.3rem;
+	font-family: var(--serif);
+	line-height: 1.65;
+}
+.as-texte p:last-child {
+	font-family: var(--sans);
+	font-size: 0.88rem;
+	color: var(--muted);
+}
 .billet {
 	font-size: 0.92rem;
 	color: var(--muted);

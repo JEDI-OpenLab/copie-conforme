@@ -44,6 +44,20 @@ Les quatre séquences précédentes décrivent…
 - Quatre objections : l'histoire d'espèce (Chakrabarty) ; le risque d'une grille qui explique tout ; les usages de l'IA pour le climat ; l'inventivité des usagers. D'autres grilles existent.
 - Le verdict du billet : l'IA est une incarnation du capitalocène, pas le capitalocène lui-même.
 
+## Le script audio
+
+<!-- Brouillon rédigé par Claude le 3 décembre 2026 à partir du billet, à valider par l'auteur. Texte à dire par la voix de la copie, environ 2 min 30. Il ne donne pas les réponses des épreuves. -->
+
+Posez les quatre cartes côte à côte, vous disais-je. Voici la grille qui les relie, et ses limites. Trois idées.
+
+Première idée : le capitalocène, ici, est une grille de lecture, pas un terme de géologie. Le mot vient d'Andreas Malm, qui objectait qu'un « Anthropocène » dilue les responsabilités dans l'espèce humaine tout entière. L'historien Jason W. Moore en a fait un outil d'analyse, en trois idées. La nature bon marché : le système progresse en s'appropriant, gratuitement ou presque, ce qu'il ne paie pas. Exploiter ou approprier : exploiter, c'est payer mal un travail ; approprier, c'est ne pas le payer du tout. La frontière : on conquiert une zone encore gratuite, on l'épuise, puis on en cherche une autre. Avec Raj Patel, Moore étend la famille à sept « choses bon marché ».
+
+Deuxième idée : la grille fait voir un même motif à chaque étage. Prendre à bas coût ce qui n'a pas de défenseur, raffiner, vendre, laisser les coûts à d'autres. À vous, dans les épreuves, de le reconnaître dans les séquences précédentes. La grille éclaire aussi ce qui semblait un paradoxe : avec elle, l'effet de Jevons n'est plus un raté, c'est le fonctionnement normal du système. Et elle vaut pour le temps humain. La question n'est pas « l'IA va-t-elle nous mettre au chômage ? », mais « qui décidera de l'usage du temps qu'elle libère ? ».
+
+Troisième idée : une grille se discute. Le billet lui oppose quatre objections. Dipesh Chakrabarty rappelle qu'il y a aussi une histoire d'espèce. Une grille qui explique tout n'explique plus rien. L'IA a aussi des usages pour le climat, même s'ils restent largement potentiels. Et les usagers inventent, détournent : ce ne sont pas des gisements passifs. D'autres grilles existent, comme le colonialisme de données. Le verdict du billet tient en une phrase : l'IA n'est pas le capitalocène ; elle en est une incarnation, la plus récente, et peut-être la plus efficace.
+
+*Passages du billet : « Kézako ? » ; « IA vs Moore » ; « Et au-delà » ; « Contrepoint » ; « Verdict ».*
+
 ## L'épreuve : Exploité ou approprié ?
 
 <!-- type: categories -->

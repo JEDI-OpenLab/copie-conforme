@@ -273,6 +273,7 @@ function scene(file: string): Scene {
 		scene: blocs(get('La scène')?.nodes ?? []),
 		accroche: acc ? epreuve("L'accroche", acc.nodes, where) : undefined,
 		essentiel: content("L'essentiel"),
+		audio: content('Le script audio'),
 		epreuves: secs
 			.filter((s) => s.title.startsWith("L'épreuve"))
 			.map((s) => epreuve(s.title.replace(/^L'épreuve\s*:\s*/, ''), s.nodes, where)),

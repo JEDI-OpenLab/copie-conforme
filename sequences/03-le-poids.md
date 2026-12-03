@@ -48,6 +48,20 @@ Une courte vidéo générée en haute résolution consomme autant d'énergie que
 - *Fit-for-purpose* : proportionner les moyens aux fins ; « pour quel usage ? » avant « quel outil ? ». Les leviers lourds restent systémiques.
 - Lire un chiffre d'empreinte : ni sidération, ni anesthésie.
 
+## Le script audio
+
+<!-- Brouillon rédigé par Claude le 3 décembre 2026 à partir du billet, à valider par l'auteur. Texte à dire par la voix de la copie, environ 2 min 30. Il ne donne pas les réponses des épreuves. -->
+
+On m'a réécrite quatorze fois, et l'on m'a fait faire une image qu'on n'a pas gardée. Qu'ai-je pesé ? Trois idées pour lire la réponse.
+
+Première idée : des ordres de grandeur, pas des certitudes. Les fournisseurs ne publient presque jamais la consommation réelle de leurs modèles ; les chercheurs reconstituent, recoupent, extrapolent. Les valeurs absolues sont incertaines, les rapports entre elles sont robustes : selon la tâche, le modèle et les réglages, l'empreinte d'une réponse varie de un à mille, et la vidéo coûte des centaines de fois plus que le texte. Le coût s'est aussi déplacé. Ce n'est plus l'entraînement des modèles qui domine, c'est l'inférence : les milliards de réponses données chaque jour. Le coût écologique de l'IA n'est plus un événement ponctuel, c'est un régime permanent.
+
+Deuxième idée : peu à l'unité, beaucoup à l'échelle, et inégalement. Chaque kilowattheure a trois empreintes, carbone, eau et sol, qui ne varient pas ensemble : « bas-carbone » ne veut pas dire « bas-eau » ni « bas-sol ». Les coûts sont locaux, les bénéfices lointains : en Irlande, les centres de données absorbaient 21 % de l'électricité mesurée du pays en 2023. Et l'efficacité ne suffira pas. C'est le paradoxe de Jevons : la consommation par requête baisse, la consommation totale augmente, parce qu'une IA moins chère s'installe partout.
+
+Troisième idée : proportionner les moyens aux fins. Le rapport des Nations unies nomme cette posture « fit-for-purpose » : choisir le format le moins coûteux qui remplit la fonction. La question « pour quel usage ? » vient avant la question « quel outil ? ». Les leviers les plus lourds restent pourtant systémiques : la transparence des fournisseurs, des réglages par défaut sobres. Enfin, pour lire un chiffre d'empreinte, ni sidération, ni anesthésie. La sidération, c'est l'effet des équivalences spectaculaires, les piscines olympiques, dont l'accumulation décourage l'action plutôt qu'elle ne l'informe. L'anesthésie, c'est l'effet des petits pourcentages, dont la moyenne mondiale écrase la concentration locale. Entre les deux, tenir les ordres de grandeur, nommer les arbitrages, regarder qui paie quoi, où.
+
+*Passages du billet : « Le poids d'une requête : des ordres de grandeur, pas des certitudes » ; « L'échelle agrégée » ; « Des coûts locaux, des bénéfices lointains » ; « L'écologie de l'IA comme problème de communication » ; « Le paradoxe qui interdit l'optimisme paresseux » ; « Proportionner les moyens aux fins ».*
+
 ## L'épreuve : La balance
 
 <!-- type: ordre -->
